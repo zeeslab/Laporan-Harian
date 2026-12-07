@@ -87,14 +87,23 @@ input.ok,select.ok{border-color:var(--ok)}input.inv,select.inv{border-color:var(
 #sl td[data-label]::before{content:attr(data-label);display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
 #sl td.no{order:1;align-self:center}#sl td.no::before{content:"Item " counter(n);font-weight:700;color:var(--tx);font-size:15px}
 #sl td.act{order:2;display:flex!important;justify-content:flex-end;gap:8px;white-space:normal!important}#sl td.act button{min-width:48px;min-height:44px}
-#sl td[data-label="Nama Mattress *"]{order:3;grid-column:1/-1}#sl td[data-label="Qty PO *"]{order:4}#sl td[data-label="Qty SPK *"]{order:5}
-#sl td[data-label="Customer"]{order:6;grid-column:1/-1}#sl td[data-label="Keterangan"]{order:7;grid-column:1/-1}
-#sl td[data-label="Panjang *"]{order:8}#sl td[data-label="Lebar *"]{order:9}#sl td[data-label="Tanggal Target *"]{order:10;grid-column:1/-1}
+#sl td[data-label="Nama Mattress *"]{order:3;grid-column:1/-1}#sl td[data-label="No. SO"]{order:4;grid-column:1/-1}#sl td[data-label="Qty PO *"]{order:5}#sl td[data-label="Qty SPK *"]{order:6}
+#sl td[data-label="Customer"]{order:7;grid-column:1/-1}#sl td[data-label="Keterangan"]{order:8;grid-column:1/-1}
+#sl td[data-label="Panjang *"]{order:9}#sl td[data-label="Lebar *"]{order:10}#sl td[data-label="Tanggal Target *"]{order:11;grid-column:1/-1}
 #sltb input{min-width:0!important;width:100%}.hint-kb{display:none}}
 .rkl{border-top:1px dashed var(--br);margin-top:12px;padding-top:10px}#rk .chips button.s{min-height:46px}
+#bl{counter-reset:m}#bl tr{counter-increment:m}#bl td.no::before{content:counter(m);color:var(--mut)}#btb td{padding:4px}#btb input,#btb select{margin:0}#btb th{white-space:nowrap}
+@media(max-width:767px){#btb,#btb tbody{display:block;width:100%}#btb thead{display:none}
+#bl tr.bl{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--bg);border:1px solid var(--br);border-radius:10px;padding:10px;margin-bottom:12px}
+#bl tr.bl td{display:block;padding:0;border:0;min-width:0}#bl td[data-label]::before{content:attr(data-label);display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+#bl td.no{order:1;align-self:center}#bl td.no::before{content:"Bahan " counter(m);font-weight:700;color:var(--tx);font-size:15px}
+#bl td.act{order:2;display:flex!important;justify-content:flex-end}#bl td.act button{min-width:48px;min-height:44px}
+#bl td[data-label="Category"]{order:3;grid-column:1/-1}#bl td[data-label="Sub Kategori"]{order:4;grid-column:1/-1}#bl td[data-label="Item bahan"]{order:5;grid-column:1/-1}
+#bl td[data-label="Kebutuhan / 1 mattress"]{order:6}#bl td[data-label="Satuan"]{order:7}#btb input,#btb select{min-width:0;width:100%}}
+#pmr-info .pgb{margin-top:6px}
 </style></head><body>
 <!-- Isi URL Web App hasil deploy Apps Script di bawah ini -->
-<script>const API_URL="https://script.google.com/macros/s/AKfycbzFYDa4ktlBHQ9suSFnm9RuMRvqXOufLRxpSONJBbGDZP-3F4tAywfTRpgc_UKt2m29Iw/exec";</script>
+<script>const API_URL="https://script.google.com/macros/s/AKfycbzOBK9AkjHjIOfnUjvwc2N_U4V8Q4z6tFJIB7-ujYEh1V-hbBWaF5qotWlFKrrrf-HChQ/exec";</script>
 
 <div id="login" main><main><div class="card" style="margin-top:40px"><h2>Masuk</h2>
 <label>UserId</label><input id="lu" autocapitalize="none" autocomplete="username">
@@ -143,7 +152,8 @@ const CFG={
  POKET_SPRING:{n:'Poket Spring',f:[T,SH,OP,S('Tinggi Coil','s',{o:[12,16,18,20]}),S('Panjang Koil','n',{ph:'mis. 30 atau 31'}),S('Unit','i'),S('Diameter','n',{opt:1}),S('Keterangan','t',{opt:1}),S('Kawat','n',{opt:1}),S('Non Woven','n',{opt:1}),S('Reject (kg)','n',{opt:1}),S('Masalah','t',{opt:1})]},
  TEKUK_LIST:{n:'Tekuk List',f:[T,SH,OP,UK('Panjang'),UK('Lebar'),S('Lebar Busa Hard','s',{o:['5','7','FULL PER']}),S('Qty','i'),S('Uk. List','a'),KET]},
  LEM_POKET:{n:'Lem Poket',f:[T,SH,OP,UK('Panjang Mattress'),UK('Lebar Mattress'),S('Tinggi Coil','s',{o:[12,16,18,20]}),S('Type Spring','s',{o:['5','7','FULL PER']}),S('Qty','i'),KET]},
- RAKIT_MATTRESS:{n:'Rakit Mattress',f:[T,SH,OP,TY,UK('Panjang'),UK('Lebar'),S('Qty','i'),S('Detail Perakitan','r',{opt:1}),S('Bagian Dirakit','x',{opt:1}),S('Inner Layer','x',{opt:1}),S('Bottom Layer','x',{opt:1}),S('ET Layer','x',{opt:1}),S('Catatan Bahan','x',{opt:1}),S('Bahan Layer','b',{opt:1}),S('Qty Bahan Layer','i',{opt:1}),KET]},
+ PMR:{n:'PMR',f:[T,SH,OP,S('No. SPK','v'),S('Item SPK','w'),S('Type Mattress','m'),S('Panjang','m'),S('Lebar','m'),S('Info SPK','f',{opt:1}),S('Qty Jadi','i'),S('Qty Reject','j',{opt:1}),KET]},
+RAKIT_MATTRESS:{n:'Rakit Mattress',f:[T,SH,OP,TY,UK('Panjang'),UK('Lebar'),S('Qty','i'),S('Detail Perakitan','r',{opt:1}),S('Bagian Dirakit','x',{opt:1}),S('Inner Layer','x',{opt:1}),S('Bottom Layer','x',{opt:1}),S('ET Layer','x',{opt:1}),S('Catatan Bahan','x',{opt:1}),S('Bahan Layer','b',{opt:1}),S('Qty Bahan Layer','i',{opt:1}),KET]},
  TAPE_EDGE:{n:'Tape Edge',f:[T,SH,OP,TY,UK('Panjang'),UK('Lebar'),S('Color List','t',{opt:1}),S('Qty List','i',{opt:1}),S('Qty','i'),KET]},
  QUILTING:{n:'Quilting',f:[T,SH,S('Nama Operator','p'),S('Isi Quilting','q'),S('Qty Layer','a'),TY,UK('Panjang'),UK('Lebar'),S('Qty','i'),S('Tipe Quilting','z',{opt:1}),KET,S('Total Digunakan','a')]},
  JAHIT_POTONG:{n:'Jahit & Potong',f:[T,SH,OP,S('Bagian','g'),TY,S('Jenis Komponen','k'),UK('Panjang'),UK('Lebar'),S('Qty','i'),KET]}
@@ -184,6 +194,14 @@ const SM=[{ID:'h1',Tanggal:'2026-11-27','No. SPK':'SPK-001',items:[{ID:'s1','Typ
  if(a==='spkParentSimpan'){if(b.noSpk!==b.oldNo&&SP.some(p=>p['No. SPK']===b.noSpk))return{ok:false,error:'No. SPK '+b.noSpk+' sudah dipakai.'};
   const np={ID:b.id||'h'+Date.now(),Tanggal:b.tanggal,'No. SPK':b.noSpk,items:b.items.map((x,i)=>({...x,ID:x.ID||'s'+Date.now()+i}))},r=SP.filter(p=>p['No. SPK']!==(b.oldNo||b.noSpk));r.unshift(np);r.flatMap(p=>p.items).sort((x,y)=>x['Tanggal Target']<y['Tanggal Target']?-1:1).forEach((x,n)=>x.Prioritas=n+1);localStorage.setItem('mock_spkp',JSON.stringify(r));return{ok:true}}
  if(a==='spkParentHapus'){localStorage.setItem('mock_spkp',JSON.stringify(SP.filter(p=>p['No. SPK']!==b.noSpk)));return{ok:true}}
+ if(a==='bahanTree')return{ok:true,tree:{SPRING:{'POCKET SPRING':[['COIL POCKET SPRING','PCS'],['COIL POCKET SPRING 12','PCS']]},'NON WOVEN':{'NON WOVEN':[['Non Woven 32','M'],['Non Woven 40','M']]},FOAM:{HDP:[['HDP 1 cm','LBR'],['HDP 2 cm','LBR']],BUSA:[['Busa 2cm','LBR']]},KAIN:{'ANTI SLIP':[['Kain Anti Slip','M']],'KAIN TUTUP':[['Kain A','M'],['Kain B','M']]}}};
+ const BM=JSON.parse(localStorage.getItem('mock_bom')||'null')||{'MAH0001 160X200':[{Category:'SPRING','Sub Kategori':'POCKET SPRING',Bahan:'COIL POCKET SPRING',Satuan:'PCS',Qty:300}]};
+ if(a==='bomTypes')return{ok:true,rows:Object.keys(BM).map(t=>({type:t,count:BM[t].length}))};
+ if(a==='bomGet')return{ok:true,lines:BM[b.type]||[]};
+ if(a==='bomSimpan'){if(b.type!==b.oldType&&BM[b.type])return{ok:false,error:'Tipe BOM "'+b.type+'" sudah ada.'};delete BM[b.oldType||b.type];BM[b.type]=b.lines;localStorage.setItem('mock_bom',JSON.stringify(BM));return{ok:true}}
+ if(a==='bomHapus'){delete BM[b.type];localStorage.setItem('mock_bom',JSON.stringify(BM));return{ok:true}}
+ if(a==='pmrSpk'){const P=JSON.parse(localStorage.getItem('mock_PMR')||'[]').filter(x=>x.Status==='AKTIF'),dn=(s,t,p,l)=>P.filter(x=>x['No. SPK']===s&&x['Type Mattress']===t&&+x.Panjang===p&&+x.Lebar===l).reduce((q,x)=>q+(+x['Qty Jadi']||0),0);
+  return{ok:true,spk:[{spk:'SPK-001',items:[{type:'COZY SPRING',p:200,l:160,qty:50,so:'SO-001',cust:'Toko Maju',done:dn('SPK-001','COZY SPRING',200,160),reject:0},{type:'ROYAL FOAM',p:200,l:180,qty:30,so:'SO-002',cust:'Toko Maju',done:dn('SPK-001','ROYAL FOAM',200,180),reject:0}]},{spk:'SPK-002',items:[{type:'ORTHO PLUS',p:200,l:120,qty:12,so:'',cust:'CV Sentosa',done:dn('SPK-002','ORTHO PLUS',200,120),reject:0}]}]}}
  if(a==='spkList')return{ok:true,rows:[{ID:'s1','No. SPK':'SPK-001',Customer:'Toko Maju','Type Mattress':'COZY SPRING',Panjang:200,Lebar:160,'Qty Target':50,'Tanggal Target':'2026-12-15',Prioritas:1,Catatan:''},{ID:'s2','No. SPK':'SPK-002',Customer:'CV Sentosa','Type Mattress':'ROYAL FOAM',Panjang:200,Lebar:180,'Qty Target':30,'Tanggal Target':'2026-12-20',Prioritas:2,Catatan:''}]};
  if(a==='jadwalList')return{ok:true,rows:[{ID:'j1','No. SPK':'SPK-001','Type Mattress':'COZY SPRING',Panjang:200,Lebar:160,Bagian:'QUILTING','Tanggal Rencana':'2026-11-30',Shift:'1','Qty Rencana':20,'Status Jadwal':'RENCANA',Digeser:''},{ID:'j2','No. SPK':'SPK-002','Type Mattress':'ROYAL FOAM',Panjang:200,Lebar:180,Bagian:'RAKIT_MATTRESS','Tanggal Rencana':'2026-12-01',Shift:'1+2','Qty Rencana':15,'Status Jadwal':'TERLAMBAT',Digeser:''}]};
  return{ok:true,rows:[],hasil:[],peringatan:[],tanggal:[],bagian:[],libur:[],tanpaBom:[]}}
@@ -208,9 +226,9 @@ async function start(){
 const opts=(a,v)=>'<option value="">Pilih...</option>'+a.map(x=>`<option ${String(x)===String(v)?'selected':''}>${x}</option>`).join('');
 const LS_=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},LSs=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const GN=['Informasi Produksi','Spesifikasi Produk','Jumlah Produksi','Bahan dan Keterangan','Detail Perakitan & Bahan'];
-const GI=['Tanggal','Shift','Nama Operator'],GJ=['Qty','Unit','Qty Layer','Total Digunakan'],GB=['Bahan Layer','Qty Bahan Layer','Isi Quilting','Tipe Quilting','Color List','Qty List','Diameter','Kawat','Non Woven','Reject (kg)','Masalah','Keterangan','Ket'];
+const GI=['Tanggal','Shift','Nama Operator'],GJ=['Qty','Unit','Qty Layer','Total Digunakan','Qty Jadi','Qty Reject'],GB=['Bahan Layer','Qty Bahan Layer','Isi Quilting','Tipe Quilting','Color List','Qty List','Diameter','Kawat','Non Woven','Reject (kg)','Masalah','Keterangan','Ket'];
 const gOf=k=>k==='Detail Perakitan'?4:GI.includes(k)?0:GJ.includes(k)?2:GB.includes(k)?3:1;
-const LT={p:'dl-p',g:'dl-g',k:'dl-k',z:'dl-z',b:'dl-b',y:'dl-type'},LD=()=>({p:M.pasangan,g:M.bagianJahit,k:M.komponen,z:M.tipeQuilting,b:M.bahanLayer,y:M.type});
+const LT={v:'dl-spk',p:'dl-p',g:'dl-g',k:'dl-k',z:'dl-z',b:'dl-b',y:'dl-type'},LD=()=>({v:PMRS.map(s=>s.spk),p:M.pasangan,g:M.bagianJahit,k:M.komponen,z:M.tipeQuilting,b:M.bahanLayer,y:M.type});
 const PH={Qty:'mis. 10',Unit:'mis. 30','Qty List':'mis. 2','Qty Bahan Layer':'mis. 10'},SZ=['Panjang','Lebar','Panjang Mattress','Lebar Mattress','Panjang Koil'];
 const fid=k=>'f_'+k.replace(/\W/g,'_'),N=x=>Number(String(x).replace(',','.')),dk=()=>`draft_${U.userId}_${cur}`;
 let busy=0,dt,slots=[];
@@ -224,18 +242,22 @@ function fld(f,v){const id=fid(f.k),x=v[f.k]??'',req=!f.opt&&!['a','q','o'].incl
  case'n':c=`<input id="${id}" type="text" inputmode="decimal" autocomplete="off" value="${esc(x)}" ${f.dl?`list="${f.dl}"`:''} placeholder="${f.ph||PH[f.k]||'cm, mis. 200'}">`;break;
  case'i':c=`<input id="${id}" type="text" inputmode="numeric" autocomplete="off" value="${esc(x)}" placeholder="${PH[f.k]||'angka bulat'}">`;break;
  case'r':c='<div id="rk"></div>';break;
+ case'w':c=`<select id="${id}">${pmrOpts(v['No. SPK'])}</select>`;break;
+ case'm':c=`<input id="${id}" readonly value="${esc(x)}" placeholder="otomatis dari item SPK">`;break;
+ case'f':c='<div id="pmr-info" class="mut" style="font-size:13px">Pilih No. SPK dan item untuk melihat target dan sisa.</div>';break;
+ case'j':c=`<input id="${id}" type="text" inputmode="numeric" autocomplete="off" value="${esc(x)}" placeholder="0">`;break;
  case'a':c=`<input id="${id}" readonly placeholder="otomatis">`;break;
  case'q':c=`<div id="slots"></div><div class="btns"><button type="button" class="s" id="addb">+ Tambah bahan</button><button type="button" class="s" id="rmb">− Hapus bahan</button></div><div class="mut" id="bcnt" style="font-size:13px;margin-top:6px"></div><div class="er" id="e_slots"></div>`;break;
  default:if(LT[f.t])c=`<input id="${id}" list="${LT[f.t]}" value="${esc(x)}" autocomplete="off" placeholder="Ketik untuk mencari">`;else c=`<input id="${id}" value="${esc(x)}" placeholder="${f.opt?'Opsional':''}">`}
- return `<div class="fg" data-k="${f.k}">${f.t==='r'?'':l}${c}<div class="er" id="e_${id}"></div></div>`}
+ return `<div class="fg" data-k="${f.k}">${['r','f'].includes(f.t)?'':l}${c}<div class="er" id="e_${id}"></div></div>`}
 function build(v){v={...keep,...v};$('#cancel').classList.toggle('hide',!editId);['#sagain','#dup'].forEach(s=>$(s).classList.toggle('hide',!!editId));
  const fs=CFG[cur].f,L=LD();
  $('#form').innerHTML=[0,1,2,4,3].map(g=>{const a=fs.filter(f=>gOf(f.k)===g);if(!a.length)return'';const b=a.map(f=>fld(f,v)).join('');
   return g===3?`<details class="grp" ${cur==='QUILTING'||editId||a.some(f=>v[f.k])?'open':''}><summary>${GN[g]}</summary>${b}</details>`:`<fieldset class="grp"><legend>${GN[g]}</legend>${b}</fieldset>`}).join('')
-  +['p','g','k','z','b'].map(t=>`<datalist id="${LT[t]}">${L[t].map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`).join('');
+  +['v','p','g','k','z','b'].map(t=>`<datalist id="${LT[t]}">${L[t].map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`).join('');
  if(cur==='QUILTING'){const bh=[1,2,3,4,5].map(i=>v['Bahan '+i]).filter(Boolean);while(bh.length<3)bh.push('');slots=[];bh.forEach(b=>addSlot(b));
   $('#addb').onclick=()=>{addSlot('');calc()};$('#rmb').onclick=()=>{const s=document.querySelectorAll('#slots .row');if(s.length<=3)return toast('Minimal 3 bahan',false);s[s.length-1].remove();calc();upd();draftSave()}}
- calc();upd();if(cur==='RAKIT_MATTRESS')rkInit(v)}
+ calc();upd();if(cur==='RAKIT_MATTRESS')rkInit(v);if(cur==='PMR')pmrInit(v)}
 function addSlot(val){const i=document.querySelectorAll('#slots .row').length;if(i>=5)return toast('Maksimal 5 bahan',false);
  const cat=Object.keys(M.bahanQuilting).find(c=>M.bahanQuilting[c].includes(val))||'';
  const d=document.createElement('div');d.className='row';d.style.marginTop='6px';
@@ -251,11 +273,12 @@ function calc(){ // pratinjau saja; server menghitung ulang
  if(cur==='QUILTING'){const bh=getBahan(),n=bh.length;set('Qty Layer',n||'');set('Total Digunakan',n&&N(val('Qty'))&&N(val('Panjang'))?+(N(val('Qty'))*N(val('Panjang'))/100).toFixed(2):'');
   $('#bcnt').textContent=`${n} bahan dipilih (min. 3, maks. 5)`+(n?': '+bh.join(' + '):'');if(n>=3)$('#e_slots').textContent=''}}
 /* validasi langsung */
-function chk(f,x){if(['a','q','o','x','r'].includes(f.t))return'';if(!x)return f.opt?'':'Wajib diisi.';
+function chk(f,x){if(['a','q','o','x','r','m','f'].includes(f.t))return'';if(f.t==='j'){if(x===''||x===undefined)return'';const n=Number(x);return Number.isInteger(n)&&n>=0?'':'Isi bilangan bulat 0 atau lebih, contoh 0'}if(!x)return f.opt?'':'Wajib diisi.';
  if(f.t==='n'){const n=N(x);if(isNaN(n)||n<0)return'Isi angka saja tanpa satuan, contoh 12.5'}
  if(f.t==='i'){const n=Number(x);if(!Number.isInteger(n)||n<=0)return'Isi bilangan bulat lebih dari 0, contoh 10'}
  const L=LD()[f.t];if(L&&L.length&&!L.includes(x))return'Pilih dari daftar yang tersedia.';return''}
 function soft(f,x){const b=M.batas||{},n=N(x);if(!x||isNaN(n))return'';
+ if(cur==='PMR'&&f.k==='Qty Jadi'){const it=pmrCur();if(it&&n>it.qty-it.done)return`Melebihi sisa SPK (${Math.max(0,it.qty-it.done)}). Perlu konfirmasi saat simpan.`}
  if(SZ.includes(f.k)&&(n<b.MIN_UKURAN||n>b.MAX_UKURAN))return`Ukuran tidak wajar (wajar ${b.MIN_UKURAN}-${b.MAX_UKURAN}). Perlu konfirmasi saat simpan.`;
  if(f.k==='Qty'&&n>b.MAX_QTY)return`Qty melebihi ${b.MAX_QTY}. Perlu konfirmasi saat simpan.`;return''}
 function showErr(f,m,w){const e=$('#e_'+fid(f.k)),i=$('#'+fid(f.k));if(e){e.textContent=m;e.className='er'+(w?' wn':'')}if(i&&i.classList)i.classList.toggle('inv',!!m&&!w)}
@@ -270,7 +293,7 @@ function validateAll(){let first=null;
  if(cur==='QUILTING'&&getBahan().length<3){$('#e_slots').textContent='Pilih minimal 3 bahan (maks. 5).';first=first||{k:'Isi Quilting',t:'q'}}
  if(cur==='RAKIT_MATTRESS'){const m=rkErr(),e=$('#e_rk');if(e)e.textContent=m;if(m&&!first)first={k:'Detail Perakitan',t:'r'}}
  if(first){const g=document.querySelector(`.fg[data-k="${first.k}"]`),i=g&&g.querySelector('input:not([type=hidden]),select,.chips button');i&&i.focus();return'Periksa isian yang ditandai merah.'}}
-function collect(){const d={};CFG[cur].f.forEach(f=>{if(f.t==='a'||f.t==='q'||f.t==='r')return;let x=val(f.k);if(f.t==='n')x=x.replace(',','.');d[f.k]=x});
+function collect(){const d={};CFG[cur].f.forEach(f=>{if(['a','q','r','w','f'].includes(f.t))return;let x=val(f.k);if(f.t==='n')x=x.replace(',','.');d[f.k]=x});
  if(cur==='QUILTING')getBahan().forEach((b,i)=>d['Bahan '+(i+1)]=b);return d}
 /* draft (terpisah dari antrean) */
 const meaningful=d=>Object.entries(d||{}).some(([k,x])=>x&&!GI.includes(k));
@@ -318,8 +341,23 @@ function rkClick(b){const a=b.dataset.a,i=+b.dataset.l;
  else if(a==='reset')rkReset(rk.type);
  rkRender();upd();draftSave()}
 $('#form').addEventListener('click',e=>{const b=e.target.closest('#rk button[data-a]');if(b)rkClick(b)});
+/* ---- PMR: hasil barang jadi per SPK. Data SPK + total hasil jadi dari aksi pmrSpk ---- */
+let PMRS=LS_('pmr_spk')||[];
+const pmrCur=()=>{const s=PMRS.find(x=>x.spk===val('No. SPK')),i=val('Item SPK');return s&&i!==''?s.items[+i]:null};
+function pmrOpts(spk,sel){const s=PMRS.find(x=>x.spk===spk);return '<option value="">Pilih item SPK...</option>'+(s?s.items.map((i,n)=>`<option value="${n}"${String(n)===String(sel)?' selected':''}>${esc(i.type)} ${i.p}x${i.l} · SPK ${i.qty} · sisa ${Math.max(0,i.qty-i.done)}</option>`).join(''):'')}
+function pmrSpkChange(){const s=PMRS.find(x=>x.spk===val('No. SPK')),el=$('#'+fid('Item SPK'));el.innerHTML=pmrOpts(val('No. SPK'));if(s&&s.items.length===1)el.value='0';pmrItem()}
+function pmrItem(){const it=pmrCur();set('Type Mattress',it?it.type:'');set('Panjang',it?it.p:'');set('Lebar',it?it.l:'');
+ const el=$('#pmr-info');if(!el)return;if(!it){el.textContent='Pilih No. SPK dan item untuk melihat target dan sisa.';return}
+ const sisa=Math.max(0,it.qty-it.done),pc=it.qty?Math.min(100,Math.round(it.done/it.qty*100)):0;
+ el.innerHTML=`Target <b>${it.qty}</b> · jadi <b>${it.done}</b> · reject ${it.reject} · sisa <b>${sisa}</b>${it.so?' · SO '+esc(it.so):''}${it.cust?' · '+esc(it.cust):''}<div class="pgb"><i style="width:${pc}%"></i></div>`}
+function pmrInit(v){const el=$('#'+fid('Item SPK'));if(!el)return;el.innerHTML=pmrOpts(v['No. SPK']);
+ const s=PMRS.find(x=>x.spk===v['No. SPK']);if(s&&v['Type Mattress']){const n=s.items.findIndex(i=>i.type===v['Type Mattress']&&String(i.p)===String(v.Panjang)&&String(i.l)===String(v.Lebar));if(n>=0)el.value=String(n)}
+ pmrItem()}
+async function pmrRefresh(){try{PMRS=(await api({action:'pmrSpk'})).spk||[];LSs('pmr_spk',PMRS)}catch(e){return}
+ if(cur!=='PMR')return;const dl=$('#dl-spk');if(dl)dl.innerHTML=PMRS.map(s=>`<option value="${esc(s.spk)}">`).join('');
+ const el=$('#'+fid('Item SPK'));if(el){const keep=el.value;el.innerHTML=pmrOpts(val('No. SPK'),keep)}pmrItem()}
 /* handler form (dipasang sekali) */
-$('#form').addEventListener('input',e=>{if(cur==='RAKIT_MATTRESS'){if(e.target.id===fid('Type Mattress'))rkType();if(e.target.id==='rk-note'){rk.note=e.target.value;rkSync()}}calc();fe(e.target,0);upd();draftSave()});
+$('#form').addEventListener('input',e=>{if(cur==='PMR'){if(e.target.id===fid('No. SPK'))pmrSpkChange();else if(e.target.id===fid('Item SPK'))pmrItem()}if(cur==='RAKIT_MATTRESS'){if(e.target.id===fid('Type Mattress'))rkType();if(e.target.id==='rk-note'){rk.note=e.target.value;rkSync()}}calc();fe(e.target,0);upd();draftSave()});
 $('#form').addEventListener('focusout',e=>fe(e.target,1));
 $('#form').addEventListener('focusin',e=>{if(e.target.matches('input[inputmode]'))setTimeout(()=>e.target.select&&e.target.select(),0)});
 $('#form').addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b||b.dataset.a)return;const w=b.parentNode;$('#'+w.dataset.for).value=b.dataset.v;
@@ -334,7 +372,7 @@ function open_(k){$('#plan').classList.add('hide');$('#sec').classList.remove('h
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('#tt').textContent=CFG[k].n;
  $('#hd').value=today();$('#hd').max=today();$('#hs').value='';$('#hq').value='';$('#ho').value='';$('#ho').classList.toggle('hide',U.role==='operator');
  const dr=LS_(dk());let v={},r=0;if(dr&&meaningful(dr.d)){v=dr.d;r=1;if(v.Tanggal<today(3))v.Tanggal=today()}
- build(v);$('#drb').classList.toggle('hide',!r);load();focusFirst()}
+ build(v);$('#drb').classList.toggle('hide',!r);load();focusFirst();if(k==='PMR')pmrRefresh()}
 const pick=d=>{const k={Tanggal:d.Tanggal,Shift:d.Shift,'Nama Operator':d['Nama Operator']};
  if($('#kp').checked){CFG[cur].f.forEach(f=>{if(gOf(f.k)===1&&!['a','d','h','o','q'].includes(f.t)&&d[f.k]!==undefined)k[f.k]=d[f.k]});if(cur==='QUILTING')[1,2,3,4,5].forEach(i=>{if(d['Bahan '+i])k['Bahan '+i]=d['Bahan '+i]})}return k};
 /* simpan */
@@ -350,7 +388,7 @@ async function send(req,d,again){
   if(req.action!=='create')throw new Error('Tidak ada koneksi. Edit/hapus perlu online.');
   setQ([...Q(),{sheet:cur,data:d}]);done('Offline: 1 data masuk antrean sinkronisasi',d,again)}}
 function done(m,d,again){clearTimeout(dt);LSs('last_'+cur,d);LSs('shift',d.Shift);LSs(dk(),null);const was=editId;keep=pick(d);editId=null;$('#drb').classList.add('hide');
- build({});load();bar();
+ build({});load();bar();if(cur==='PMR')pmrRefresh();
  if(again||was){toast(m);focusFirst()}
  else{$('#res').innerHTML=`<div class="card res"><b>✓ ${esc(m)}</b><div class="btns"><button class="s" id="rl">Kembali ke daftar</button><button class="p" id="ra">Input lagi</button></div></div>`;
   $('#rl').onclick=()=>{$('#res').innerHTML='';keep={Tanggal:today(),Shift:keep.Shift};build({});$('#tbl').scrollIntoView({behavior:'smooth'})};
@@ -373,7 +411,7 @@ async function load(){try{const b={action:'list',sheet:cur,tanggal:$('#hd').valu
  if(!$('#ho').classList.contains('hide')&&$('#ho').value.trim())b.operator=$('#ho').value.trim();rows=(await api(b)).rows;draw()}
  catch(e){$('#tbl').textContent=e.server?e.message:'Offline: daftar tidak dapat dimuat.'}}
 ['#hd','#hs','#ho'].forEach(s=>$(s).onchange=load);$('#hq').oninput=()=>draw();
-function draw(){const q=$('#hq').value.trim().toLowerCase(),c=CFG[cur].f.filter(f=>!['q','r'].includes(f.t)).map(f=>f.k).concat(cur==='QUILTING'?['Isi Quilting']:[]).filter(k=>k!=='Tanggal');
+function draw(){const q=$('#hq').value.trim().toLowerCase(),c=CFG[cur].f.filter(f=>!['q','r','w','f'].includes(f.t)).map(f=>f.k).concat(cur==='QUILTING'?['Isi Quilting']:[]).filter(k=>k!=='Tanggal');
  const v=rows.map((r,i)=>[r,i]).filter(([r])=>!q||Object.values(r).join(' ').toLowerCase().includes(q)),
   pend=($('#hd').value||today())===today()?Q().filter(x=>x.sheet===cur):[];
  $('#cnt').textContent=`${rows.length} data tersimpan${pend.length?` · ${pend.length} menunggu sinkronisasi`:''}`;
@@ -399,10 +437,10 @@ $('#su').onclick=async()=>{try{await api({action:'simpanUser',UserId:$('#uu').va
 const PW=['ppic','manajer','admin'];let ptab='',spkRows=[],spkEd=null;
 function showPlan(){$('#sec').classList.add('hide');$('#akun').classList.add('hide');$('#plan').classList.remove('hide');
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',!!b.dataset.p));
- const tabs=PW.includes(U.role)?['SPK','Jadwal','Beban','Progres','Bahan']:['Rencana','Progres'];
- $('#ptabs').innerHTML=tabs.map(t=>`<button class="s" data-t="${t}">${t==='Rencana'?'Rencana hari ini':t}</button>`).join('');ptab=tabs[0];ptabLoad()}
+ const tabs=PW.includes(U.role)?['SPK','Jadwal','Beban','Progres','Bahan','BOM']:['Rencana','Progres'];
+ $('#ptabs').innerHTML=tabs.map(t=>`<button class="s" data-t="${t}">${t==='Rencana'?'Rencana hari ini':t==='BOM'?'Master BOM':t}</button>`).join('');ptab=tabs[0];ptabLoad()}
 $('#ptabs').onclick=e=>{if(e.target.dataset.t){ptab=e.target.dataset.t;ptabLoad()}};
-const PT={SPK:pSpk,Jadwal:pJdw,Beban:pBeban,Progres:pProg,Bahan:pBahan,Rencana:pRen};
+const PT={SPK:pSpk,Jadwal:pJdw,Beban:pBeban,Progres:pProg,Bahan:pBahan,BOM:pBom,Rencana:pRen};
 async function ptabLoad(){document.querySelectorAll('#ptabs button').forEach(b=>b.style.fontWeight=b.dataset.t===ptab?'700':'400');$('#pbody').innerHTML='<p class="mut">Memuat...</p>';
  try{await PT[ptab]()}catch(e){$('#pbody').innerHTML=`<p>${e.server?e.message:'Offline: data tidak dapat dimuat.'}</p>`}}
 const tbl=(h,r)=>r.length?`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.join('')}</table></div>`:'<p class="mut">Belum ada data.</p>';
@@ -413,6 +451,7 @@ const gv=(e,c)=>e.querySelector(c).value.trim();
 function lineHtml(x){x=x||{};const v=k=>esc(x[k]??'');
  return `<tr class="sl" data-id="${esc(x.ID||'')}"><td class="no"></td>
 <td data-label="Nama Mattress *"><input class="l-tm" list="dl-type" value="${v('Type Mattress')}" placeholder="Ketik / pilih" style="min-width:170px" aria-label="Nama Mattress"></td>
+<td data-label="No. SO"><input class="l-so" value="${v('No. SO')}" placeholder="SO-001" style="min-width:110px" aria-label="No. SO"></td>
 <td data-label="Qty PO *"><input class="l-po" inputmode="numeric" value="${v('Qty PO')}" placeholder="50" style="min-width:76px" aria-label="Qty PO"></td>
 <td data-label="Qty SPK *"><input class="l-qs" inputmode="numeric" value="${v('Qty Target')}" placeholder="50" style="min-width:76px" aria-label="Qty SPK"></td>
 <td data-label="Customer"><input class="l-cu" value="${v('Customer')}" style="min-width:130px" aria-label="Customer"></td>
@@ -421,26 +460,26 @@ function lineHtml(x){x=x||{};const v=k=>esc(x[k]??'');
 <td data-label="Lebar *"><input class="l-l" list="dl-uk" inputmode="decimal" value="${v('Lebar')}" placeholder="160" style="min-width:76px" aria-label="Lebar"></td>
 <td data-label="Tanggal Target *"><input class="l-tt" type="date" value="${v('Tanggal Target')}" style="min-width:140px" aria-label="Tanggal Target"></td>
 <td class="act" style="white-space:nowrap"><button type="button" class="s" title="Salin baris" onclick="cpLine(this)">⎘</button> <button type="button" class="s" title="Hapus baris" onclick="rmLine(this)">✕</button></td></tr>`}
-window.cpLine=b=>{const e=b.closest('.sl');e.insertAdjacentHTML('afterend',lineHtml({'Type Mattress':gv(e,'.l-tm'),'Qty PO':gv(e,'.l-po'),'Qty Target':gv(e,'.l-qs'),Customer:gv(e,'.l-cu'),Catatan:gv(e,'.l-ct'),Panjang:gv(e,'.l-p'),Lebar:gv(e,'.l-l'),'Tanggal Target':gv(e,'.l-tt')}));e.nextElementSibling.querySelector('.l-qs').focus()};
+window.cpLine=b=>{const e=b.closest('.sl');e.insertAdjacentHTML('afterend',lineHtml({'Type Mattress':gv(e,'.l-tm'),'No. SO':gv(e,'.l-so'),'Qty PO':gv(e,'.l-po'),'Qty Target':gv(e,'.l-qs'),Customer:gv(e,'.l-cu'),Catatan:gv(e,'.l-ct'),Panjang:gv(e,'.l-p'),Lebar:gv(e,'.l-l'),'Tanggal Target':gv(e,'.l-tt')}));e.nextElementSibling.querySelector('.l-qs').focus()};
 window.rmLine=b=>{if(document.querySelectorAll('#sl .sl').length<=1)return toast('Minimal 1 baris mattress',false);b.closest('.sl').remove()};
-function addLine(){const L=document.querySelectorAll('#sl .sl'),l=L[L.length-1],x=l?{Customer:gv(l,'.l-cu'),'Tanggal Target':gv(l,'.l-tt')}:{};
+function addLine(){const L=document.querySelectorAll('#sl .sl'),l=L[L.length-1],x=l?{'No. SO':gv(l,'.l-so'),Customer:gv(l,'.l-cu'),'Tanggal Target':gv(l,'.l-tt')}:{};
  $('#sl').insertAdjacentHTML('beforeend',lineHtml(x));const n=document.querySelectorAll('#sl .sl');n[n.length-1].querySelector('.l-tm').focus()}
 function spkForm(p,ed,t){spkEd=ed;$('#spkT').textContent=t;$('#sp_t').value=p.Tanggal||today();$('#sp_n').value=p['No. SPK']||'';$('#sl').innerHTML=(p.items&&p.items.length?p.items:[{}]).map(lineHtml).join('');$('#spkC').classList.toggle('hide',!ed&&!p.items)}
 async function pSpk(){spkP=(await api({action:'spkParentList'})).rows;
  $('#pbody').innerHTML=`<div class="card"><h2 id="spkT">SPK baru</h2><label>Tanggal <b class="rq">*</b></label><input id="sp_t" type="date"><label>No. SPK <b class="rq">*</b></label><input id="sp_n" placeholder="mis. SPK-001" autocomplete="off">
- <h3 style="margin:16px 0 0;font-size:16px">Daftar mattress</h3><div class="tw"><table id="sltb"><thead><tr><th>#</th><th>Nama Mattress *</th><th>Qty PO *</th><th>Qty SPK *</th><th>Customer</th><th>Keterangan</th><th>Panjang *</th><th>Lebar *</th><th>Tgl Target *</th><th></th></tr></thead><tbody id="sl"></tbody></table></div><p class="mut hint-kb" style="font-size:13px;margin:6px 0 0">Tab/Enter pindah kolom; Enter di kolom terakhir menambah baris baru. ⎘ = salin baris. Prioritas otomatis dari tanggal target.</p><button type="button" class="s" id="sp_a" style="margin-top:10px;width:100%">+ Tambah baris mattress</button>
+ <h3 style="margin:16px 0 0;font-size:16px">Daftar mattress</h3><div class="tw"><table id="sltb"><thead><tr><th>#</th><th>Nama Mattress *</th><th>No. SO</th><th>Qty PO *</th><th>Qty SPK *</th><th>Customer</th><th>Keterangan</th><th>Panjang *</th><th>Lebar *</th><th>Tgl Target *</th><th></th></tr></thead><tbody id="sl"></tbody></table></div><p class="mut hint-kb" style="font-size:13px;margin:6px 0 0">Tab/Enter pindah kolom; Enter di kolom terakhir menambah baris baru. ⎘ = salin baris. Prioritas otomatis dari tanggal target.</p><button type="button" class="s" id="sp_a" style="margin-top:10px;width:100%">+ Tambah baris mattress</button>
  <button class="p" id="spkS">Simpan SPK</button><button class="s hide" id="spkC" style="width:100%;margin-top:8px">Batal / SPK baru</button></div>
  <div class="card"><h2>Daftar SPK</h2><input id="sp_q" type="search" placeholder="Cari No. SPK, mattress, customer..." autocomplete="off" style="margin-bottom:8px"><div id="sp_l"></div>
  <button class="s" style="width:100%;margin-top:10px" id="jall">Susun ulang SEMUA jadwal</button><div id="pmsg"></div></div>`;
  spkForm({},null,'SPK baru');
  $('#sp_a').onclick=addLine;$('#sl').onkeydown=e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const k=[...document.querySelectorAll('#sl input')],i=k.indexOf(e.target);k[i+1]?k[i+1].focus():addLine()};$('#spkC').onclick=()=>spkForm({},null,'SPK baru');$('#sp_q').oninput=spkDraw;$('#spkS').onclick=spkSave;
  $('#jall').onclick=async()=>{if(await ask('Semua jadwal disusun ulang menurut prioritas. Penggeseran manual akan hilang. Lanjutkan?'))runJ({semua:true})};spkDraw()}
-function spkDraw(){const q=$('#sp_q').value.trim().toLowerCase(),v=spkP.map((p,i)=>[p,i]).filter(([p])=>!q||[p['No. SPK'],p.Tanggal].concat(p.items.map(x=>x['Type Mattress']+' '+(x.Customer||''))).join(' ').toLowerCase().includes(q));
+function spkDraw(){const q=$('#sp_q').value.trim().toLowerCase(),v=spkP.map((p,i)=>[p,i]).filter(([p])=>!q||[p['No. SPK'],p.Tanggal].concat(p.items.map(x=>x['Type Mattress']+' '+(x.Customer||'')+' '+(x['No. SO']||''))).join(' ').toLowerCase().includes(q));
  $('#sp_l').innerHTML=v.length?v.map(([p,i])=>{const tot=p.items.reduce((a,x)=>a+Number(x['Qty Target']||0),0);
-  return `<details class="card" style="padding:10px"><summary style="min-height:44px;display:flex;flex-direction:column;justify-content:center"><b>${esc(p['No. SPK'])}</b><span class="mut" style="font-size:13px">${esc(p.Tanggal)} · ${p.items.length} item · Qty SPK ${tot}</span></summary>
-  ${tbl(['Nama Mattress','Uk.','Qty PO','Qty SPK','Customer','Target','Prio.','Ket.'],p.items.map(x=>`<tr><td>${esc(x['Type Mattress'])}</td><td>${esc(x.Panjang)}x${esc(x.Lebar)}</td><td>${esc(x['Qty PO']??'')}</td><td>${esc(x['Qty Target'])}</td><td>${esc(x.Customer)}</td><td>${esc(x['Tanggal Target'])}</td><td>${esc(x.Prioritas??'')}</td><td>${esc(x.Catatan)}</td></tr>`))}
+  return `<details class="card" style="padding:10px"><summary style="min-height:44px;display:flex;flex-direction:column;justify-content:center"><b>${esc(p['No. SPK'])}</b><span class="mut" style="font-size:13px">${esc(p.Tanggal)}${[...new Set(p.items.map(x=>x['No. SO']).filter(Boolean))].length?' · SO '+esc([...new Set(p.items.map(x=>x['No. SO']).filter(Boolean))].join(', ')):''} · ${p.items.length} item · Qty SPK ${tot}</span></summary>
+  ${tbl(['Nama Mattress','No. SO','Uk.','Qty PO','Qty SPK','Customer','Target','Prio.','Ket.'],p.items.map(x=>`<tr><td>${esc(x['Type Mattress'])}</td><td>${esc(x['No. SO']||'')}</td><td>${esc(x.Panjang)}x${esc(x.Lebar)}</td><td>${esc(x['Qty PO']??'')}</td><td>${esc(x['Qty Target'])}</td><td>${esc(x.Customer)}</td><td>${esc(x['Tanggal Target'])}</td><td>${esc(x.Prioritas??'')}</td><td>${esc(x.Catatan)}</td></tr>`))}
   <div class="btns"><button class="s" onclick="spkE(${i})">Edit</button><button class="s" onclick="spkDup(${i})">Duplikat</button><button class="s" onclick="spkD(${i})">Hapus</button><button class="s" onclick="jb(${i})">Buat jadwal</button></div></details>`}).join(''):'<p class="mut">Belum ada SPK.</p>'}
-async function spkSave(){const items=[...document.querySelectorAll('#sl .sl')].map(e=>({ID:e.dataset.id||undefined,'Type Mattress':gv(e,'.l-tm'),'Qty PO':gv(e,'.l-po'),'Qty Target':gv(e,'.l-qs'),Customer:gv(e,'.l-cu'),Catatan:gv(e,'.l-ct'),Panjang:gv(e,'.l-p').replace(',','.'),Lebar:gv(e,'.l-l').replace(',','.'),'Tanggal Target':gv(e,'.l-tt')})),no=$('#sp_n').value.trim();
+async function spkSave(){const items=[...document.querySelectorAll('#sl .sl')].map(e=>({ID:e.dataset.id||undefined,'Type Mattress':gv(e,'.l-tm'),'No. SO':gv(e,'.l-so'),'Qty PO':gv(e,'.l-po'),'Qty Target':gv(e,'.l-qs'),Customer:gv(e,'.l-cu'),Catatan:gv(e,'.l-ct'),Panjang:gv(e,'.l-p').replace(',','.'),Lebar:gv(e,'.l-l').replace(',','.'),'Tanggal Target':gv(e,'.l-tt')})),no=$('#sp_n').value.trim();
  if(!no)return toast('No. SPK wajib diisi.',false);if(!$('#sp_t').value)return toast('Tanggal wajib diisi.',false);
  const bad=items.find(x=>M.type.length&&x['Type Mattress']&&!M.type.includes(x['Type Mattress']));if(bad)return toast('Nama Mattress "'+bad['Type Mattress']+'" tidak ada di daftar. Pilih dari daftar.',false);
  const b=$('#spkS');b.disabled=true;try{await api({action:'spkParentSimpan',id:spkEd?spkEd.id:'',oldNo:spkEd?spkEd.oldNo:'',tanggal:$('#sp_t').value,noSpk:no,items});toast('SPK tersimpan');pSpk()}catch(e){toast(e.message,false);b.disabled=false}}
@@ -448,6 +487,61 @@ window.spkE=i=>{const p=spkP[i];spkForm(p,{id:p.ID,oldNo:p['No. SPK']},'Edit SPK
 window.spkDup=i=>{const p=spkP[i];spkForm({Tanggal:today(),items:p.items.map(x=>({...x,ID:''}))},null,'SPK baru (duplikat dari '+p['No. SPK']+')');scrollTo(0,0);$('#sp_n').focus();toast('Spesifikasi disalin. Isi No. SPK baru, sesuaikan qty/tanggal, lalu simpan.')};
 window.spkD=async i=>{const p=spkP[i];if(!await ask('Hapus SPK '+p['No. SPK']+' beserta '+p.items.length+' item? Jadwal lama tetap ada sampai disusun ulang.'))return;try{await api({action:'spkParentHapus',id:p.ID,noSpk:p['No. SPK']});toast('SPK dihapus');pSpk()}catch(e){toast(e.message,false)}};
 window.jb=i=>runJ({noSpk:spkP[i]['No. SPK']});
+/* ---- Master BOM: pilih bahan berlapis Category > Sub Kategori > Item ---- */
+let bTree=null,bFlat=[],bTypes=[],bEd=null,bN=0,bQ={};
+async function bomLoadTree(){if(bTree)return;bTree=(await api({action:'bahanTree'})).tree||{};bFlat=[];
+ Object.keys(bTree).forEach(c=>Object.keys(bTree[c]).forEach(s=>bTree[c][s].forEach(z=>bFlat.push({c,s,i:z[0],u:z[1]}))))}
+function bline(x){x=x||{};const n=++bN,c=x.Category||'',s=x['Sub Kategori']||'',cs=Object.keys(bTree).sort(),ss=c&&bTree[c]?Object.keys(bTree[c]).sort():[],its=c&&s&&bTree[c]&&bTree[c][s]?bTree[c][s]:[],leg=x.legacy?1:0,hit=its.find(z=>z[0]===x.Bahan),ro=hit&&hit[1]?'readonly':'';
+ const o=(a,v)=>'<option value="">Pilih...</option>'+a.map(t=>`<option${t===v?' selected':''}>${esc(t)}</option>`).join('');
+ return `<tr class="bl" data-leg="${leg}"><td class="no"></td>
+<td data-label="Category"><select class="b-c" aria-label="Category">${o(cs,c)}</select></td>
+<td data-label="Sub Kategori"><select class="b-s" aria-label="Sub Kategori">${o(ss,s)}</select></td>
+<td data-label="Item bahan"><input class="b-i" list="dli${n}" value="${esc(x.Bahan||'')}" placeholder="Ketik untuk mencari" autocomplete="off" aria-label="Item bahan"><datalist id="dli${n}">${its.map(z=>`<option value="${esc(z[0])}">`).join('')}</datalist>${leg?'<div class="er wn">Bahan lama, belum ada di master item.</div>':''}</td>
+<td data-label="Satuan"><input class="b-u" value="${esc(x.Satuan||'')}" ${ro} placeholder="PCS" aria-label="Satuan"></td>
+<td data-label="Kebutuhan / 1 mattress"><input class="b-q" inputmode="decimal" value="${esc(x.Qty??'')}" placeholder="mis. 2.5" aria-label="Kebutuhan per 1 mattress"></td>
+<td class="act"><button type="button" class="s" title="Hapus baris" onclick="rmB(this)">✕</button></td></tr>`}
+window.rmB=b=>b.closest('tr').remove();
+function addB(x){$('#bl').insertAdjacentHTML('beforeend',bline(x));const r=document.querySelectorAll('#bl tr.bl'),l=r[r.length-1];(x&&x.Bahan?l.querySelector('.b-q'):l.querySelector('.b-c')).focus()}
+function bForm(t,lines,ed,title){bEd=ed;$('#bT').textContent=title;$('#bm_t').value=t;$('#bl').innerHTML=(lines&&lines.length?lines:[{}]).map(bline).join('');$('#bm_x').classList.toggle('hide',!ed&&!lines)}
+async function pBom(){await bomLoadTree();bTypes=(await api({action:'bomTypes'})).rows;
+ $('#pbody').innerHTML=`<div class="card"><h2 id="bT">BOM baru</h2>
+<label>Tipe BOM <b class="rq">*</b></label><input id="bm_t" list="dl-bt" placeholder="mis. MAH0001 160X200" autocomplete="off"><datalist id="dl-bt">${bTypes.map(t=>`<option value="${esc(t.type)}">`).join('')}</datalist>
+<div class="mut" style="font-size:13px">Samakan dengan nama type di SPK; boleh ditambah ukuran (mis. COZY SPRING 160X200).</div>
+<label style="margin-top:10px">Salin dari BOM lain (opsional)</label><div class="row"><input id="bm_c" list="dl-bt" placeholder="pilih tipe sumber" autocomplete="off"><button type="button" class="s" id="bm_cb" style="flex:0 0 auto">Salin</button></div>
+<label style="margin-top:10px">Cari cepat item</label><input id="bm_q" list="dl-bq" placeholder="ketik nama item, pilih untuk menambah baris" autocomplete="off"><datalist id="dl-bq"></datalist>
+${bFlat.length?'':'<div class="er wn">Master item masih kosong. Isi sheet MASTER_ITEM_BAHAN (jalankan setupItemBahan) agar bisa memilih berlapis.</div>'}
+<h3 style="margin:16px 0 0;font-size:16px">Daftar bahan</h3>
+<div class="tw"><table id="btb"><thead><tr><th>#</th><th>Category</th><th>Sub Kategori</th><th>Item bahan *</th><th>Satuan</th><th>Kebutuhan / 1 mattress *</th><th></th></tr></thead><tbody id="bl"></tbody></table></div>
+<button type="button" class="s" id="bm_a" style="margin-top:10px;width:100%">+ Tambah bahan</button>
+<button class="p" id="bm_s">Simpan BOM</button><button class="s hide" id="bm_x" style="width:100%;margin-top:8px">Batal / BOM baru</button></div>
+<div class="card"><h2>Daftar BOM</h2><input id="bm_f" type="search" placeholder="Cari tipe BOM..." autocomplete="off" style="margin-bottom:8px"><div id="bm_l"></div></div>`;
+ bForm('',null,null,'BOM baru');
+ $('#bm_a').onclick=()=>addB();$('#bm_x').onclick=()=>bForm('',null,null,'BOM baru');$('#bm_s').onclick=bomSave;$('#bm_f').oninput=bomDraw;
+ $('#bm_cb').onclick=async()=>{const t=$('#bm_c').value.trim();if(!t)return toast('Pilih tipe sumber dulu.',false);
+  try{const r=await api({action:'bomGet',type:t});if(!r.lines.length)return toast('BOM sumber tidak ditemukan.',false);bForm($('#bm_t').value,r.lines.map(x=>({...x})),bEd,$('#bT').textContent);$('#bm_x').classList.remove('hide');toast('Bahan disalin dari '+t+'. Isi Tipe BOM baru lalu simpan.')}catch(e){toast(e.message,false)}};
+ $('#bm_q').oninput=e=>{const v=e.target.value,m=bQ[v];
+  if(m){addB({Category:m.c,'Sub Kategori':m.s,Bahan:m.i,Satuan:m.u});e.target.value='';$('#dl-bq').innerHTML='';bQ={};return}
+  const t=v.toLowerCase().split(/\s+/).filter(Boolean);if(v.length<2){$('#dl-bq').innerHTML='';return}
+  bQ={};bFlat.filter(x=>t.every(w=>(x.i+' '+x.c+' '+x.s).toLowerCase().includes(w))).slice(0,40).forEach(x=>bQ[`${x.i} | ${x.c} > ${x.s}`]=x);
+  $('#dl-bq').innerHTML=Object.keys(bQ).map(k=>`<option value="${esc(k)}">`).join('')};
+ $('#bl').addEventListener('change',e=>{const r=e.target.closest('tr.bl'),el=e.target;if(!r)return;
+  const c=r.querySelector('.b-c'),s=r.querySelector('.b-s'),i=r.querySelector('.b-i'),u=r.querySelector('.b-u'),dl=r.querySelector('datalist'),o=a=>'<option value="">Pilih...</option>'+a.map(t=>`<option>${esc(t)}</option>`).join('');
+  if(el===c){s.innerHTML=o(c.value&&bTree[c.value]?Object.keys(bTree[c.value]).sort():[]);dl.innerHTML='';i.value='';u.value='';u.readOnly=false}
+  if(el===s){const a=(bTree[c.value]||{})[s.value]||[];dl.innerHTML=a.map(z=>`<option value="${esc(z[0])}">`).join('');i.value='';u.value='';u.readOnly=false}
+  if(el===i){const z=((bTree[c.value]||{})[s.value]||[]).find(z=>z[0]===i.value.trim());if(z){u.value=z[1]||'';u.readOnly=!!z[1];i.classList.remove('inv')}else{u.readOnly=false;i.classList.toggle('inv',!!i.value&&r.dataset.leg!=='1'&&bFlat.length>0)}}});
+ bomDraw()}
+function bomDraw(){const q=$('#bm_f').value.trim().toLowerCase(),v=bTypes.filter(t=>!q||t.type.toLowerCase().includes(q));
+ $('#bm_l').innerHTML=v.length?v.map(t=>`<div class="card" style="padding:10px;margin-bottom:8px"><b>${esc(t.type)}</b><div class="mut" style="font-size:13px">${t.count} bahan</div><div class="btns"><button class="s" onclick="bomE(${bTypes.indexOf(t)})">Edit</button><button class="s" onclick="bomD(${bTypes.indexOf(t)})">Hapus</button></div></div>`).join(''):'<p class="mut">Belum ada BOM.</p>'}
+window.bomE=async i=>{const t=bTypes[i].type;try{const r=await api({action:'bomGet',type:t});bForm(t,r.lines,{old:t},'Edit BOM '+t);scrollTo(0,0)}catch(e){toast(e.message,false)}};
+window.bomD=async i=>{const t=bTypes[i].type;if(!await ask('Hapus seluruh BOM "'+t+'"? Kebutuhan bahan SPK tipe ini jadi tidak terhitung.'))return;try{await api({action:'bomHapus',type:t});toast('BOM dihapus');pBom()}catch(e){toast(e.message,false)}};
+async function bomSave(){const t=$('#bm_t').value.trim(),rows=[...document.querySelectorAll('#bl tr.bl')];
+ if(!t)return toast('Tipe BOM wajib diisi.',false);if(!rows.length)return toast('Tambah minimal 1 bahan.',false);
+ const lines=rows.map(r=>({Category:r.querySelector('.b-c').value,'Sub Kategori':r.querySelector('.b-s').value,Bahan:r.querySelector('.b-i').value.trim(),Satuan:r.querySelector('.b-u').value.trim(),Qty:r.querySelector('.b-q').value.trim().replace(',','.'),legacy:r.dataset.leg==='1'}));
+ for(let n=0;n<lines.length;n++){const l=lines[n],p='Baris '+(n+1)+': ';
+  if(!l.Bahan)return toast(p+'pilih bahan.',false);
+  if(bFlat.length&&!l.legacy&&!((bTree[l.Category]||{})[l['Sub Kategori']]||[]).some(z=>z[0]===l.Bahan))return toast(p+'"'+l.Bahan+'" belum dipilih dari daftar Category > Sub Kategori > Item.',false);
+  if(!(Number(l.Qty)>0))return toast(p+'kebutuhan harus angka lebih dari 0.',false);if(!l.Satuan)return toast(p+'satuan wajib diisi.',false)}
+ const b=$('#bm_s');b.disabled=true;try{await api({action:'bomSimpan',type:t,oldType:bEd?bEd.old:'',lines});toast('BOM tersimpan');pBom()}catch(e){toast(e.message,false);b.disabled=false}}
 async function runJ(q){$('#pmsg').textContent='Menyusun jadwal...';try{const j=await api({action:'jadwalBuat',...q});
  $('#pmsg').innerHTML=j.hasil.map(h=>`${h.muat?'OK':'TERLAMBAT'} - SPK ${h.spk} ${h.type} ${h.ukuran}: mulai ${h.mulai}, selesai ${h.selesai} (target ${h.target})`).join('\n')+(j.peringatan.length?'\n\nPERINGATAN:\n'+j.peringatan.join('\n'):'')}
  catch(e){$('#pmsg').textContent=e.message}}
@@ -480,7 +574,7 @@ async function pBahan(){const l=(await api({action:'spkList'})).rows,n=[...new S
 async function pRen(){const j=await api({action:'rencana',bagian:U.bagian==='SEMUA'?(CFG[cur]?cur:'POKET_SPRING'):undefined});
  $('#pbody').innerHTML=`<div class="card"><h2>Rencana hari ini: ${CFG[j.bagian]?CFG[j.bagian].n:j.bagian}</h2>${tbl(['SPK','Type','Uk.','Shift','Rencana','Realisasi'],j.rows.map(x=>`<tr><td>${x.spk}</td><td>${x.type}</td><td>${x.ukuran}</td><td>${x.shift}</td><td>${x.rencana}</td><td>${x.realisasi}</td></tr>`))}</div>`}
 /* ---- dashboard / beranda ---- */
-const MI={POKET_SPRING:['🌀','Input coil harian'],TEKUK_LIST:['📏','Ukuran list busa'],LEM_POKET:['🧴','Lem pocket spring'],RAKIT_MATTRESS:['🛏️','Perakitan mattress'],TAPE_EDGE:['🧵','Jahit tape edge'],QUILTING:['🧶','Isi dan panel quilting'],JAHIT_POTONG:['✂️','Jahit dan potong kain']};
+const MI={PMR:['📦','Hasil barang jadi per SPK'],POKET_SPRING:['🌀','Input coil harian'],TEKUK_LIST:['📏','Ukuran list busa'],LEM_POKET:['🧴','Lem pocket spring'],RAKIT_MATTRESS:['🛏️','Perakitan mattress'],TAPE_EDGE:['🧵','Jahit tape edge'],QUILTING:['🧶','Isi dan panel quilting'],JAHIT_POTONG:['✂️','Jahit dan potong kain']};
 const PAL=[['#7c4dff'],['#ff8a3d'],['#2f7df6'],['#18a874'],['#ec4899'],['#e0a800'],['#0ea5b7']];
 let dm=[],dall=false;
 function buildDash(ok){
