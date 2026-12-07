@@ -89,7 +89,7 @@ input.ok,select.ok{border-color:var(--ok)}input.inv,select.inv{border-color:var(
 #sl td.act{order:2;display:flex!important;justify-content:flex-end;gap:8px;white-space:normal!important}#sl td.act button{min-width:48px;min-height:44px}
 #sl td[data-label="Nama Mattress *"]{order:3;grid-column:1/-1}#sl td[data-label="No. SO"]{order:4;grid-column:1/-1}#sl td[data-label="Qty PO *"]{order:5}#sl td[data-label="Qty SPK *"]{order:6}
 #sl td[data-label="Customer"]{order:7;grid-column:1/-1}#sl td[data-label="Keterangan"]{order:8;grid-column:1/-1}
-#sl td[data-label="Panjang *"]{order:9}#sl td[data-label="Lebar *"]{order:10}#sl td[data-label="Tanggal Target *"]{order:11;grid-column:1/-1}
+#sl td[data-label="Panjang *"]{order:9}#sl td[data-label="Lebar *"]{order:10}#sl td[data-label="Tinggi (cm)"]{order:11}#sl td[data-label="Tanggal Target *"]{order:12}
 #sltb input{min-width:0!important;width:100%}.hint-kb{display:none}}
 .rkl{border-top:1px dashed var(--br);margin-top:12px;padding-top:10px}#rk .chips button.s{min-height:46px}
 #bl{counter-reset:m}#bl tr{counter-increment:m}#bl td.no::before{content:counter(m);color:var(--mut)}#btb td{padding:4px}#btb input,#btb select{margin:0}#btb th{white-space:nowrap}
@@ -103,7 +103,7 @@ input.ok,select.ok{border-color:var(--ok)}input.inv,select.inv{border-color:var(
 #pmr-info .pgb{margin-top:6px}
 </style></head><body>
 <!-- Isi URL Web App hasil deploy Apps Script di bawah ini -->
-<script>const API_URL="https://script.google.com/macros/s/AKfycbzOBK9AkjHjIOfnUjvwc2N_U4V8Q4z6tFJIB7-ujYEh1V-hbBWaF5qotWlFKrrrf-HChQ/exec";</script>
+<script>const API_URL="https://script.google.com/macros/s/AKfycbz73vdw-OtqBbNIFLLxH943k9N_H0pPa9cLxi1sBX-Y5yY9qFUuWTJvUXYf4BgkuqXXGA/exec";</script>
 
 <div id="login" main><main><div class="card" style="margin-top:40px"><h2>Masuk</h2>
 <label>UserId</label><input id="lu" autocapitalize="none" autocomplete="username">
@@ -152,7 +152,7 @@ const CFG={
  POKET_SPRING:{n:'Poket Spring',f:[T,SH,OP,S('Tinggi Coil','s',{o:[12,16,18,20]}),S('Panjang Koil','n',{ph:'mis. 30 atau 31'}),S('Unit','i'),S('Diameter','n',{opt:1}),S('Keterangan','t',{opt:1}),S('Kawat','n',{opt:1}),S('Non Woven','n',{opt:1}),S('Reject (kg)','n',{opt:1}),S('Masalah','t',{opt:1})]},
  TEKUK_LIST:{n:'Tekuk List',f:[T,SH,OP,UK('Panjang'),UK('Lebar'),S('Lebar Busa Hard','s',{o:['5','7','FULL PER']}),S('Qty','i'),S('Uk. List','a'),KET]},
  LEM_POKET:{n:'Lem Poket',f:[T,SH,OP,UK('Panjang Mattress'),UK('Lebar Mattress'),S('Tinggi Coil','s',{o:[12,16,18,20]}),S('Type Spring','s',{o:['5','7','FULL PER']}),S('Qty','i'),KET]},
- PMR:{n:'PMR',f:[T,SH,OP,S('No. SPK','v'),S('Item SPK','w'),S('Type Mattress','m'),S('Panjang','m'),S('Lebar','m'),S('Info SPK','f',{opt:1}),S('Qty Jadi','i'),S('Qty Reject','j',{opt:1}),KET]},
+ PMR:{n:'PMR',f:[T,SH,OP,S('No. SPK','v'),S('Item SPK','w'),S('Type Mattress','m'),S('Panjang','m'),S('Lebar','m'),S('Tinggi Mattress','m',{opt:1}),S('Info SPK','f',{opt:1}),S('Qty Jadi','i'),S('Qty Reject','j',{opt:1}),KET]},
 RAKIT_MATTRESS:{n:'Rakit Mattress',f:[T,SH,OP,TY,UK('Panjang'),UK('Lebar'),S('Qty','i'),S('Detail Perakitan','r',{opt:1}),S('Bagian Dirakit','x',{opt:1}),S('Inner Layer','x',{opt:1}),S('Bottom Layer','x',{opt:1}),S('ET Layer','x',{opt:1}),S('Catatan Bahan','x',{opt:1}),S('Bahan Layer','b',{opt:1}),S('Qty Bahan Layer','i',{opt:1}),KET]},
  TAPE_EDGE:{n:'Tape Edge',f:[T,SH,OP,TY,UK('Panjang'),UK('Lebar'),S('Color List','t',{opt:1}),S('Qty List','i',{opt:1}),S('Qty','i'),KET]},
  QUILTING:{n:'Quilting',f:[T,SH,S('Nama Operator','p'),S('Isi Quilting','q'),S('Qty Layer','a'),TY,UK('Panjang'),UK('Lebar'),S('Qty','i'),S('Tipe Quilting','z',{opt:1}),KET,S('Total Digunakan','a')]},
@@ -201,7 +201,7 @@ const SM=[{ID:'h1',Tanggal:'2026-11-27','No. SPK':'SPK-001',items:[{ID:'s1','Typ
  if(a==='bomSimpan'){if(b.type!==b.oldType&&BM[b.type])return{ok:false,error:'Tipe BOM "'+b.type+'" sudah ada.'};delete BM[b.oldType||b.type];BM[b.type]=b.lines;localStorage.setItem('mock_bom',JSON.stringify(BM));return{ok:true}}
  if(a==='bomHapus'){delete BM[b.type];localStorage.setItem('mock_bom',JSON.stringify(BM));return{ok:true}}
  if(a==='pmrSpk'){const P=JSON.parse(localStorage.getItem('mock_PMR')||'[]').filter(x=>x.Status==='AKTIF'),dn=(s,t,p,l)=>P.filter(x=>x['No. SPK']===s&&x['Type Mattress']===t&&+x.Panjang===p&&+x.Lebar===l).reduce((q,x)=>q+(+x['Qty Jadi']||0),0);
-  return{ok:true,spk:[{spk:'SPK-001',items:[{type:'COZY SPRING',p:200,l:160,qty:50,so:'SO-001',cust:'Toko Maju',done:dn('SPK-001','COZY SPRING',200,160),reject:0},{type:'ROYAL FOAM',p:200,l:180,qty:30,so:'SO-002',cust:'Toko Maju',done:dn('SPK-001','ROYAL FOAM',200,180),reject:0}]},{spk:'SPK-002',items:[{type:'ORTHO PLUS',p:200,l:120,qty:12,so:'',cust:'CV Sentosa',done:dn('SPK-002','ORTHO PLUS',200,120),reject:0}]}]}}
+  return{ok:true,spk:[{spk:'SPK-001',items:[{type:'COZY SPRING',p:200,l:160,h:20,qty:50,so:'SO-001',cust:'Toko Maju',done:dn('SPK-001','COZY SPRING',200,160),reject:0},{type:'ROYAL FOAM',p:200,l:180,qty:30,so:'SO-002',cust:'Toko Maju',done:dn('SPK-001','ROYAL FOAM',200,180),reject:0}]},{spk:'SPK-002',items:[{type:'ORTHO PLUS',p:200,l:120,h:25,qty:12,so:'',cust:'CV Sentosa',done:dn('SPK-002','ORTHO PLUS',200,120),reject:0}]}]}}
  if(a==='spkList')return{ok:true,rows:[{ID:'s1','No. SPK':'SPK-001',Customer:'Toko Maju','Type Mattress':'COZY SPRING',Panjang:200,Lebar:160,'Qty Target':50,'Tanggal Target':'2026-12-15',Prioritas:1,Catatan:''},{ID:'s2','No. SPK':'SPK-002',Customer:'CV Sentosa','Type Mattress':'ROYAL FOAM',Panjang:200,Lebar:180,'Qty Target':30,'Tanggal Target':'2026-12-20',Prioritas:2,Catatan:''}]};
  if(a==='jadwalList')return{ok:true,rows:[{ID:'j1','No. SPK':'SPK-001','Type Mattress':'COZY SPRING',Panjang:200,Lebar:160,Bagian:'QUILTING','Tanggal Rencana':'2026-11-30',Shift:'1','Qty Rencana':20,'Status Jadwal':'RENCANA',Digeser:''},{ID:'j2','No. SPK':'SPK-002','Type Mattress':'ROYAL FOAM',Panjang:200,Lebar:180,Bagian:'RAKIT_MATTRESS','Tanggal Rencana':'2026-12-01',Shift:'1+2','Qty Rencana':15,'Status Jadwal':'TERLAMBAT',Digeser:''}]};
  return{ok:true,rows:[],hasil:[],peringatan:[],tanggal:[],bagian:[],libur:[],tanpaBom:[]}}
@@ -343,15 +343,16 @@ function rkClick(b){const a=b.dataset.a,i=+b.dataset.l;
 $('#form').addEventListener('click',e=>{const b=e.target.closest('#rk button[data-a]');if(b)rkClick(b)});
 /* ---- PMR: hasil barang jadi per SPK. Data SPK + total hasil jadi dari aksi pmrSpk ---- */
 let PMRS=LS_('pmr_spk')||[];
+const hn=x=>x===''||x==null||isNaN(Number(x))?'':String(Number(x));
 const pmrCur=()=>{const s=PMRS.find(x=>x.spk===val('No. SPK')),i=val('Item SPK');return s&&i!==''?s.items[+i]:null};
-function pmrOpts(spk,sel){const s=PMRS.find(x=>x.spk===spk);return '<option value="">Pilih item SPK...</option>'+(s?s.items.map((i,n)=>`<option value="${n}"${String(n)===String(sel)?' selected':''}>${esc(i.type)} ${i.p}x${i.l} · SPK ${i.qty} · sisa ${Math.max(0,i.qty-i.done)}</option>`).join(''):'')}
+function pmrOpts(spk,sel){const s=PMRS.find(x=>x.spk===spk);return '<option value="">Pilih item SPK...</option>'+(s?s.items.map((i,n)=>`<option value="${n}"${String(n)===String(sel)?' selected':''}>${esc(i.type)} ${i.p}x${i.l}${i.h?'x'+esc(i.h):''} · SPK ${i.qty} · sisa ${Math.max(0,i.qty-i.done)}</option>`).join(''):'')}
 function pmrSpkChange(){const s=PMRS.find(x=>x.spk===val('No. SPK')),el=$('#'+fid('Item SPK'));el.innerHTML=pmrOpts(val('No. SPK'));if(s&&s.items.length===1)el.value='0';pmrItem()}
-function pmrItem(){const it=pmrCur();set('Type Mattress',it?it.type:'');set('Panjang',it?it.p:'');set('Lebar',it?it.l:'');
+function pmrItem(){const it=pmrCur();set('Type Mattress',it?it.type:'');set('Panjang',it?it.p:'');set('Lebar',it?it.l:'');set('Tinggi Mattress',it&&it.h!==undefined?it.h:'');
  const el=$('#pmr-info');if(!el)return;if(!it){el.textContent='Pilih No. SPK dan item untuk melihat target dan sisa.';return}
  const sisa=Math.max(0,it.qty-it.done),pc=it.qty?Math.min(100,Math.round(it.done/it.qty*100)):0;
- el.innerHTML=`Target <b>${it.qty}</b> · jadi <b>${it.done}</b> · reject ${it.reject} · sisa <b>${sisa}</b>${it.so?' · SO '+esc(it.so):''}${it.cust?' · '+esc(it.cust):''}<div class="pgb"><i style="width:${pc}%"></i></div>`}
+ el.innerHTML=`${it.h?'Tinggi <b>'+esc(it.h)+' cm</b> · ':''}Target <b>${it.qty}</b> · jadi <b>${it.done}</b> · reject ${it.reject} · sisa <b>${sisa}</b>${it.so?' · SO '+esc(it.so):''}${it.cust?' · '+esc(it.cust):''}<div class="pgb"><i style="width:${pc}%"></i></div>`}
 function pmrInit(v){const el=$('#'+fid('Item SPK'));if(!el)return;el.innerHTML=pmrOpts(v['No. SPK']);
- const s=PMRS.find(x=>x.spk===v['No. SPK']);if(s&&v['Type Mattress']){const n=s.items.findIndex(i=>i.type===v['Type Mattress']&&String(i.p)===String(v.Panjang)&&String(i.l)===String(v.Lebar));if(n>=0)el.value=String(n)}
+ const s=PMRS.find(x=>x.spk===v['No. SPK']);if(s&&v['Type Mattress']){const n=s.items.findIndex(i=>i.type===v['Type Mattress']&&String(i.p)===String(v.Panjang)&&String(i.l)===String(v.Lebar)&&hn(i.h)===hn(v['Tinggi Mattress']));if(n>=0)el.value=String(n)}
  pmrItem()}
 async function pmrRefresh(){try{PMRS=(await api({action:'pmrSpk'})).spk||[];LSs('pmr_spk',PMRS)}catch(e){return}
  if(cur!=='PMR')return;const dl=$('#dl-spk');if(dl)dl.innerHTML=PMRS.map(s=>`<option value="${esc(s.spk)}">`).join('');
@@ -450,7 +451,7 @@ let spkP=[];
 const gv=(e,c)=>e.querySelector(c).value.trim();
 function lineHtml(x){x=x||{};const v=k=>esc(x[k]??'');
  return `<tr class="sl" data-id="${esc(x.ID||'')}"><td class="no"></td>
-<td data-label="Nama Mattress *"><input class="l-tm" list="dl-type" value="${v('Type Mattress')}" placeholder="Ketik / pilih" style="min-width:170px" aria-label="Nama Mattress"></td>
+<td data-label="Nama Mattress *"><input class="l-tm" list="dl-type" value="${v('Type Mattress')}" placeholder="Ketik / pilih (boleh nama baru)" style="min-width:170px" aria-label="Nama Mattress"></td>
 <td data-label="No. SO"><input class="l-so" value="${v('No. SO')}" placeholder="SO-001" style="min-width:110px" aria-label="No. SO"></td>
 <td data-label="Qty PO *"><input class="l-po" inputmode="numeric" value="${v('Qty PO')}" placeholder="50" style="min-width:76px" aria-label="Qty PO"></td>
 <td data-label="Qty SPK *"><input class="l-qs" inputmode="numeric" value="${v('Qty Target')}" placeholder="50" style="min-width:76px" aria-label="Qty SPK"></td>
@@ -458,16 +459,17 @@ function lineHtml(x){x=x||{};const v=k=>esc(x[k]??'');
 <td data-label="Keterangan"><input class="l-ct" value="${v('Catatan')}" style="min-width:130px" aria-label="Keterangan"></td>
 <td data-label="Panjang *"><input class="l-p" list="dl-uk" inputmode="decimal" value="${v('Panjang')}" placeholder="200" style="min-width:76px" aria-label="Panjang"></td>
 <td data-label="Lebar *"><input class="l-l" list="dl-uk" inputmode="decimal" value="${v('Lebar')}" placeholder="160" style="min-width:76px" aria-label="Lebar"></td>
+<td data-label="Tinggi (cm)"><input class="l-h" inputmode="decimal" value="${v('Tinggi Mattress')}" placeholder="mis. 20" style="min-width:76px" aria-label="Tinggi Mattress"></td>
 <td data-label="Tanggal Target *"><input class="l-tt" type="date" value="${v('Tanggal Target')}" style="min-width:140px" aria-label="Tanggal Target"></td>
 <td class="act" style="white-space:nowrap"><button type="button" class="s" title="Salin baris" onclick="cpLine(this)">⎘</button> <button type="button" class="s" title="Hapus baris" onclick="rmLine(this)">✕</button></td></tr>`}
-window.cpLine=b=>{const e=b.closest('.sl');e.insertAdjacentHTML('afterend',lineHtml({'Type Mattress':gv(e,'.l-tm'),'No. SO':gv(e,'.l-so'),'Qty PO':gv(e,'.l-po'),'Qty Target':gv(e,'.l-qs'),Customer:gv(e,'.l-cu'),Catatan:gv(e,'.l-ct'),Panjang:gv(e,'.l-p'),Lebar:gv(e,'.l-l'),'Tanggal Target':gv(e,'.l-tt')}));e.nextElementSibling.querySelector('.l-qs').focus()};
+window.cpLine=b=>{const e=b.closest('.sl');e.insertAdjacentHTML('afterend',lineHtml({'Type Mattress':gv(e,'.l-tm'),'No. SO':gv(e,'.l-so'),'Qty PO':gv(e,'.l-po'),'Qty Target':gv(e,'.l-qs'),Customer:gv(e,'.l-cu'),Catatan:gv(e,'.l-ct'),Panjang:gv(e,'.l-p'),Lebar:gv(e,'.l-l'),'Tinggi Mattress':gv(e,'.l-h'),'Tanggal Target':gv(e,'.l-tt')}));e.nextElementSibling.querySelector('.l-qs').focus()};
 window.rmLine=b=>{if(document.querySelectorAll('#sl .sl').length<=1)return toast('Minimal 1 baris mattress',false);b.closest('.sl').remove()};
 function addLine(){const L=document.querySelectorAll('#sl .sl'),l=L[L.length-1],x=l?{'No. SO':gv(l,'.l-so'),Customer:gv(l,'.l-cu'),'Tanggal Target':gv(l,'.l-tt')}:{};
  $('#sl').insertAdjacentHTML('beforeend',lineHtml(x));const n=document.querySelectorAll('#sl .sl');n[n.length-1].querySelector('.l-tm').focus()}
 function spkForm(p,ed,t){spkEd=ed;$('#spkT').textContent=t;$('#sp_t').value=p.Tanggal||today();$('#sp_n').value=p['No. SPK']||'';$('#sl').innerHTML=(p.items&&p.items.length?p.items:[{}]).map(lineHtml).join('');$('#spkC').classList.toggle('hide',!ed&&!p.items)}
 async function pSpk(){spkP=(await api({action:'spkParentList'})).rows;
  $('#pbody').innerHTML=`<div class="card"><h2 id="spkT">SPK baru</h2><label>Tanggal <b class="rq">*</b></label><input id="sp_t" type="date"><label>No. SPK <b class="rq">*</b></label><input id="sp_n" placeholder="mis. SPK-001" autocomplete="off">
- <h3 style="margin:16px 0 0;font-size:16px">Daftar mattress</h3><div class="tw"><table id="sltb"><thead><tr><th>#</th><th>Nama Mattress *</th><th>No. SO</th><th>Qty PO *</th><th>Qty SPK *</th><th>Customer</th><th>Keterangan</th><th>Panjang *</th><th>Lebar *</th><th>Tgl Target *</th><th></th></tr></thead><tbody id="sl"></tbody></table></div><p class="mut hint-kb" style="font-size:13px;margin:6px 0 0">Tab/Enter pindah kolom; Enter di kolom terakhir menambah baris baru. ⎘ = salin baris. Prioritas otomatis dari tanggal target.</p><button type="button" class="s" id="sp_a" style="margin-top:10px;width:100%">+ Tambah baris mattress</button>
+ <h3 style="margin:16px 0 0;font-size:16px">Daftar mattress</h3><div class="tw"><table id="sltb"><thead><tr><th>#</th><th>Nama Mattress *</th><th>No. SO</th><th>Qty PO *</th><th>Qty SPK *</th><th>Customer</th><th>Keterangan</th><th>Panjang *</th><th>Lebar *</th><th>Tinggi (cm)</th><th>Tgl Target *</th><th></th></tr></thead><tbody id="sl"></tbody></table></div><p class="mut hint-kb" style="font-size:13px;margin:6px 0 0">Tab/Enter pindah kolom; Enter di kolom terakhir menambah baris baru. Nama mattress yang belum ada di daftar tetap bisa diketik dan disimpan. ⎘ = salin baris. Prioritas otomatis dari tanggal target.</p><button type="button" class="s" id="sp_a" style="margin-top:10px;width:100%">+ Tambah baris mattress</button>
  <button class="p" id="spkS">Simpan SPK</button><button class="s hide" id="spkC" style="width:100%;margin-top:8px">Batal / SPK baru</button></div>
  <div class="card"><h2>Daftar SPK</h2><input id="sp_q" type="search" placeholder="Cari No. SPK, mattress, customer..." autocomplete="off" style="margin-bottom:8px"><div id="sp_l"></div>
  <button class="s" style="width:100%;margin-top:10px" id="jall">Susun ulang SEMUA jadwal</button><div id="pmsg"></div></div>`;
@@ -477,11 +479,10 @@ async function pSpk(){spkP=(await api({action:'spkParentList'})).rows;
 function spkDraw(){const q=$('#sp_q').value.trim().toLowerCase(),v=spkP.map((p,i)=>[p,i]).filter(([p])=>!q||[p['No. SPK'],p.Tanggal].concat(p.items.map(x=>x['Type Mattress']+' '+(x.Customer||'')+' '+(x['No. SO']||''))).join(' ').toLowerCase().includes(q));
  $('#sp_l').innerHTML=v.length?v.map(([p,i])=>{const tot=p.items.reduce((a,x)=>a+Number(x['Qty Target']||0),0);
   return `<details class="card" style="padding:10px"><summary style="min-height:44px;display:flex;flex-direction:column;justify-content:center"><b>${esc(p['No. SPK'])}</b><span class="mut" style="font-size:13px">${esc(p.Tanggal)}${[...new Set(p.items.map(x=>x['No. SO']).filter(Boolean))].length?' · SO '+esc([...new Set(p.items.map(x=>x['No. SO']).filter(Boolean))].join(', ')):''} · ${p.items.length} item · Qty SPK ${tot}</span></summary>
-  ${tbl(['Nama Mattress','No. SO','Uk.','Qty PO','Qty SPK','Customer','Target','Prio.','Ket.'],p.items.map(x=>`<tr><td>${esc(x['Type Mattress'])}</td><td>${esc(x['No. SO']||'')}</td><td>${esc(x.Panjang)}x${esc(x.Lebar)}</td><td>${esc(x['Qty PO']??'')}</td><td>${esc(x['Qty Target'])}</td><td>${esc(x.Customer)}</td><td>${esc(x['Tanggal Target'])}</td><td>${esc(x.Prioritas??'')}</td><td>${esc(x.Catatan)}</td></tr>`))}
+  ${tbl(['Nama Mattress','No. SO','Uk.','Qty PO','Qty SPK','Customer','Target','Prio.','Ket.'],p.items.map(x=>`<tr><td>${esc(x['Type Mattress'])}</td><td>${esc(x['No. SO']||'')}</td><td>${esc(x.Panjang)}x${esc(x.Lebar)}${x['Tinggi Mattress']?'x'+esc(x['Tinggi Mattress']):''}</td><td>${esc(x['Qty PO']??'')}</td><td>${esc(x['Qty Target'])}</td><td>${esc(x.Customer)}</td><td>${esc(x['Tanggal Target'])}</td><td>${esc(x.Prioritas??'')}</td><td>${esc(x.Catatan)}</td></tr>`))}
   <div class="btns"><button class="s" onclick="spkE(${i})">Edit</button><button class="s" onclick="spkDup(${i})">Duplikat</button><button class="s" onclick="spkD(${i})">Hapus</button><button class="s" onclick="jb(${i})">Buat jadwal</button></div></details>`}).join(''):'<p class="mut">Belum ada SPK.</p>'}
-async function spkSave(){const items=[...document.querySelectorAll('#sl .sl')].map(e=>({ID:e.dataset.id||undefined,'Type Mattress':gv(e,'.l-tm'),'No. SO':gv(e,'.l-so'),'Qty PO':gv(e,'.l-po'),'Qty Target':gv(e,'.l-qs'),Customer:gv(e,'.l-cu'),Catatan:gv(e,'.l-ct'),Panjang:gv(e,'.l-p').replace(',','.'),Lebar:gv(e,'.l-l').replace(',','.'),'Tanggal Target':gv(e,'.l-tt')})),no=$('#sp_n').value.trim();
+async function spkSave(){const items=[...document.querySelectorAll('#sl .sl')].map(e=>({ID:e.dataset.id||undefined,'Type Mattress':gv(e,'.l-tm'),'No. SO':gv(e,'.l-so'),'Qty PO':gv(e,'.l-po'),'Qty Target':gv(e,'.l-qs'),Customer:gv(e,'.l-cu'),Catatan:gv(e,'.l-ct'),Panjang:gv(e,'.l-p').replace(',','.'),Lebar:gv(e,'.l-l').replace(',','.'),'Tinggi Mattress':gv(e,'.l-h').replace(',','.'),'Tanggal Target':gv(e,'.l-tt')})),no=$('#sp_n').value.trim();
  if(!no)return toast('No. SPK wajib diisi.',false);if(!$('#sp_t').value)return toast('Tanggal wajib diisi.',false);
- const bad=items.find(x=>M.type.length&&x['Type Mattress']&&!M.type.includes(x['Type Mattress']));if(bad)return toast('Nama Mattress "'+bad['Type Mattress']+'" tidak ada di daftar. Pilih dari daftar.',false);
  const b=$('#spkS');b.disabled=true;try{await api({action:'spkParentSimpan',id:spkEd?spkEd.id:'',oldNo:spkEd?spkEd.oldNo:'',tanggal:$('#sp_t').value,noSpk:no,items});toast('SPK tersimpan');pSpk()}catch(e){toast(e.message,false);b.disabled=false}}
 window.spkE=i=>{const p=spkP[i];spkForm(p,{id:p.ID,oldNo:p['No. SPK']},'Edit SPK '+p['No. SPK']);scrollTo(0,0)};
 window.spkDup=i=>{const p=spkP[i];spkForm({Tanggal:today(),items:p.items.map(x=>({...x,ID:''}))},null,'SPK baru (duplikat dari '+p['No. SPK']+')');scrollTo(0,0);$('#sp_n').focus();toast('Spesifikasi disalin. Isi No. SPK baru, sesuaikan qty/tanggal, lalu simpan.')};
