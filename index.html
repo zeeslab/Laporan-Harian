@@ -17,6 +17,13 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 
+/* ===== OTOMATIS KAPITAL SAAT INPUT ===== */
+input:not([type="password"]):not([type="date"]):not([type="number"]):not([type="checkbox"]):not([data-nocaps]),
+textarea:not([data-nocaps]){
+  text-transform:uppercase;
+}
+.type-mattress-inp{text-transform:uppercase}
+
 /* ===== HEADER & NAVIGASI ===== */
 header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:12;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 header b{font-size:16px;letter-spacing:-.2px}#who{font-size:13px;opacity:.9;margin-right:4px}
@@ -98,4 +105,244 @@ th.stk-r{z-index:4}
 .ch{position:absolute;right:10px;bottom:10px;font-size:18px;opacity:.45;line-height:1}
 .nw{position:absolute;top:8px;right:8px;font-style:normal;font-size:10px;font-weight:700;background:#e53935;color:#fff;padding:2px 7px;border-radius:9px}
 #bn{position:fixed;left:0;right:0;bottom:0;z-index:11;display:flex;background:var(--card);border-top:1px solid var(--br);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(0,0,0,.06)}
-#bn button{flex:1;min-height:5
+#bn button{flex:1;min-height:58px;border:0;background:transparent;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#bn button span{font-size:19px}#bn button.on{color:var(--pu);font-weight:700}
+.agw{padding-bottom:96px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--g2);display:grid;place-items:center;font-weight:700;font-size:18px}
+.dtr{display:flex;gap:10px;align-items:center}
+.ev{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--br)}.ev:last-of-type{border-bottom:0}
+.dtb{flex:none;width:52px;text-align:center;border-radius:12px;background:color-mix(in srgb,var(--pu) 14%,var(--card));padding:6px 0}
+.dtb small{display:block;font-size:10px;text-transform:uppercase;color:var(--mut)}.dtb b{display:block;font-size:19px;line-height:1.1}
+.ev .tx{flex:1;min-width:0}.ev .tx b{display:block;font-size:14px}.ev .tx span{font-size:12px;color:var(--mut)}
+.sb2{flex:none;font-size:11px;font-weight:700;border-radius:8px;padding:3px 8px;background:#dbeafe;color:#1d4ed8}.sb2.r{background:#fee2e2;color:#b91c1c}.sb2.y{background:#fef3c7;color:#92400e}
+
+/* ===== INPUT CEPAT & GROUPING ===== */
+.grp{border:1px solid var(--br);border-radius:12px;background:color-mix(in srgb,var(--bg) 55%,var(--card));margin:14px 0 0;padding:10px 12px 14px;min-width:0}
+legend,.grp summary{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--pu);padding:0 6px}
+details.grp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}
+details.grp summary::before{content:"▸ ";margin-right:6px}
+details.grp[open] summary::before{content:"▾ "}
+.rq{color:var(--ac)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button.s{min-width:58px;min-height:46px;font-size:15px;border-radius:10px}
+.chips button.sel{background:var(--pu);color:#fff;border-color:var(--pu);font-weight:700;box-shadow:0 2px 8px rgba(91,33,182,.25)}
+
+/* Quick chips ukuran (Ramah jempol: tinggi 44px di HP) */
+.qsz{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qsz button{min-height:44px;min-width:46px;padding:0 10px;font-size:13px;font-weight:600;border:1px solid var(--br);border-radius:8px;background:var(--card);color:var(--mut)}
+.qsz button:hover,.qsz button.on{border-color:var(--pu);color:var(--pu);background:color-mix(in srgb,var(--pu) 10%,var(--card))}
+
+/* Stepper +/- untuk Qty */
+.qstep{display:flex;gap:8px;align-items:stretch}
+.qstep input{text-align:center;font-weight:700;font-size:17px}
+.qstep button{flex:none;width:48px;min-height:46px;border:1.5px solid var(--br);border-radius:10px;background:var(--card);color:var(--tx);font-size:20px;font-weight:700}
+.qstep button:hover{border-color:var(--pu);color:var(--pu)}
+
+input.ok,select.ok{border-color:var(--ok)}
+input.inv,select.inv{border-color:var(--ac);background:rgba(220,38,38,.06)}
+.er{font-size:12px;color:var(--ac);margin-top:3px;font-weight:500}.er.wn{color:#d97706}
+.pgb{height:6px;background:var(--br);border-radius:4px;overflow:hidden;margin:8px 0 4px}.pgb i{display:block;height:100%;background:var(--pu);width:0;transition:width .25s}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btns .s{flex:1 1 auto}.btns .p{flex:1 1 auto;width:auto;margin:0}
+.res{border:2px solid var(--ok)}.dst{margin-top:8px;font-size:13px}.dst .on{color:#86efac}.dst .off{color:#fecaca;font-weight:700}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
+:focus-visible{outline:3px solid var(--pu);outline-offset:1px}
+
+@media(max-width:767px){
+  .actbar{
+    position:sticky;bottom:58px;z-index:9;margin:14px -16px -16px;padding:10px 16px;
+    background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);
+    border-top:1px solid var(--br);border-radius:0 0 var(--rad) var(--rad)
+  }
+}
+
+/* ===== EXPAND DETAIL & BARIS JADI KARTU DI HP (SPK & PMR) ===== */
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--pu) 14%,var(--card));color:var(--pu)}
+.badge.ok{background:#dcfce7;color:#15803d}.badge.warn{background:#fef3c7;color:#b45309}.badge.bad{background:#fee2e2;color:#b91c1c}
+.exp-btn{min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--br);border-radius:8px;background:var(--bg);color:var(--tx);font-weight:700;font-size:13px}
+.exp-btn.open{background:var(--pu);color:#fff;border-color:var(--pu)}
+tr.det-row td{background:color-mix(in srgb,var(--pu) 4%,var(--bg))!important;white-space:normal;padding:10px 14px;border-bottom:2px solid var(--br)}
+.det-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px 16px;font-size:13px}
+.det-grid div span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
+
+/* SPK Form Baris Mattress: Kartu Expandable di HP, Tabel Sticky di Desktop */
+#sl{counter-reset:n}#sl tr.sl{counter-increment:n}#sl td.no::before{content:counter(n);font-weight:700;color:var(--pu)}
+#sltb td{padding:6px}#sltb input{margin:0}
+.sl-adv-toggle{display:none}
+
+@media(max-width:767px){
+  /* Prioritas Kolom: Sembunyikan kolom prioritas rendah (p-low) di tabel biasa */
+  .p-low{display:none!important}
+
+  /* SPK Input Baris jadi Kartu di HP dengan Expand Detail */
+  #sltb{border:0}#sltb,#sltb tbody{display:block;width:100%}#sltb thead{display:none}
+  #sl tr.sl{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--bg);border:1.5px solid var(--br);border-radius:12px;padding:12px;margin-bottom:12px}
+  #sl tr.sl td{display:block;padding:0;border:0;min-width:0;background:transparent!important;position:static!important;box-shadow:none!important}
+  #sl td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px}
+  #sl td.no{order:1;align-self:center}#sl td.no::before{content:"Item #" counter(n);font-weight:700;color:var(--pu);font-size:15px}
+  #sl td.act{order:2;display:flex!important;justify-content:flex-end;gap:8px;white-space:normal!important}
+  #sl td.act button{min-width:46px;min-height:44px}
+  /* Kolom Utama (Prioritas Tinggi) selalu tampil */
+  #sl td[data-label="Nama Mattress *"]{order:3;grid-column:1/-1}
+  #sl td[data-label="Panjang *"]{order:4}#sl td[data-label="Lebar *"]{order:5}
+  #sl td[data-label="Qty SPK *"]{order:6}#sl td[data-label="Tanggal Target *"]{order:7}
+  /* Tombol Expand Detail Opsional di Kartu SPK HP */
+  .sl-adv-toggle{display:flex;order:8;grid-column:1/-1;width:100%;min-height:44px;align-items:center;justify-content:space-between;padding:0 12px;border:1px dashed var(--br);border-radius:8px;background:var(--card);color:var(--pu);font-size:13px;font-weight:600}
+  /* Kolom Sekunder (No. SO, Qty PO, Customer, Tinggi, Keterangan) tersembunyi sampai di-expand */
+  #sl tr.sl:not(.expanded) td.opt-col{display:none!important}
+  #sl td[data-label="No. SO"]{order:9}#sl td[data-label="Qty PO *"]{order:10}
+  #sl td[data-label="Customer"]{order:11;grid-column:1/-1}
+  #sl td[data-label="Tinggi (cm)"]{order:12}#sl td[data-label="Keterangan"]{order:13;grid-column:1/-1}
+  #sltb input{min-width:0!important;width:100%}.hint-kb{display:none}
+
+  /* Tabel Riwayat PMR & Daftar Item SPK: Baris Jadi Kartu + Expand Detail di HP */
+  .mcard-tbl{border:0}
+  .mcard-tbl thead{display:none}
+  .mcard-tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .mcard-tbl tr.mrow{
+    display:grid;grid-template-columns:1fr auto;gap:6px 10px;
+    background:var(--bg);border:1.5px solid var(--br);border-radius:12px;padding:12px;
+  }
+  .mcard-tbl tr.mrow.flag{border-color:#f59e0b;background:color-mix(in srgb,#fbbf24 12%,var(--bg))}
+  .mcard-tbl tr.mrow td{
+    display:block;padding:0;border:0;background:transparent!important;
+    white-space:normal;position:static!important;box-shadow:none!important
+  }
+  .mcard-tbl tr.mrow td.mc-title{grid-column:1;font-weight:700;font-size:15px;color:var(--tx)}
+  .mcard-tbl tr.mrow td.mc-badge{grid-column:2;justify-self:end;align-self:center}
+  .mcard-tbl tr.mrow td.mc-sub{grid-column:1/-1;font-size:13px;color:var(--mut)}
+  .mcard-tbl tr.mrow td.mc-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .mcard-tbl tr.mrow td.mc-act{grid-column:1/-1;display:flex;gap:8px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--br)}
+  .mcard-tbl tr.mrow td.mc-act button{flex:1;min-height:44px}
+  .mcard-tbl tr.mrow td.mc-hide{display:none!important}
+  .mcard-tbl tr.det-row{display:block;margin-top:-6px;margin-bottom:4px;border-radius:0 0 12px 12px;border:1px solid var(--br);border-top:0}
+  .mcard-tbl tr.det-row td{display:block;padding:10px 12px}
+}
+
+.rkl{border-top:1px dashed var(--br);margin-top:12px;padding-top:10px}#rk .chips button.s{min-height:44px}
+#bl{counter-reset:m}#bl tr{counter-increment:m}#bl td.no::before{content:counter(m);color:var(--mut)}#btb td{padding:5px}#btb input,#btb select{margin:0}#btb th{white-space:nowrap}
+@media(max-width:767px){
+  #btb,#btb tbody{display:block;width:100%}#btb thead{display:none}
+  #bl tr.bl{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--bg);border:1px solid var(--br);border-radius:10px;padding:12px;margin-bottom:12px}
+  #bl tr.bl td{display:block;padding:0;border:0;min-width:0}#bl td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:3px}
+  #bl td.no{order:1;align-self:center}#bl td.no::before{content:"Bahan #" counter(m);font-weight:700;color:var(--pu);font-size:15px}
+  #bl td.act{order:2;display:flex!important;justify-content:flex-end}#bl td.act button{min-width:46px;min-height:44px}
+  #bl td[data-label="Category"]{order:3;grid-column:1/-1}#bl td[data-label="Sub Kategori"]{order:4;grid-column:1/-1}#bl td[data-label="Item bahan"]{order:5;grid-column:1/-1}
+  #bl td[data-label="Kebutuhan / 1 mattress"]{order:6}#bl td[data-label="Satuan"]{order:7}#btb input,#btb select{min-width:0;width:100%}
+}
+#pmr-info .pgb{margin-top:6px}
+
+/* ===== OPTIMALISASI TABLET & DESKTOP ===== */
+@media(min-width:600px){
+  #dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+@media(min-width:768px){
+  #dgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  #bn{display:none}
+  #toast{bottom:18px}
+  .mc{min-height:135px;padding:16px}
+  .agw{padding-bottom:32px}
+  main{max-width:1040px;padding:8px 20px 40px}
+  nav#nav{flex-wrap:wrap;justify-content:center;overflow-x:visible;padding:12px 20px}
+  #ptabs{justify-content:center}
+  #ptabs button{flex:0 1 auto;min-width:115px}
+  .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+  .fgrid .fg.wide{grid-column:1/-1}
+  .d2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  input,select,textarea{min-height:42px;padding:8px 11px;font-size:15px}
+  .qsz button{min-height:32px}
+  .qstep button{min-height:42px;width:44px}
+}
+@media(min-width:1100px){
+  main{max-width:1420px}
+  #sec{display:grid;grid-template-columns:510px minmax(0,1fr);gap:20px;align-items:start}
+  #sec.hide{display:none!important}
+  #sec > #res{grid-column:1/-1;margin-bottom:-4px}
+  #sec > .card:first-of-type{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto}
+  #akun{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+  #akun.hide{display:none!important}
+  #sltb input,#btb input,#btb select{font-size:14px;min-height:40px;padding:6px 8px}
+}
+</style></head><body>
+<script>const API_URL="https://script.google.com/macros/s/AKfycbz73vdw-OtqBbNIFLLxH943k9N_H0pPa9cLxi1sBX-Y5yY9qFUuWTJvUXYf4BgkuqXXGA/exec";</script>
+
+<div id="login"><main><div class="card" style="margin-top:32px"><h2>Masuk</h2>
+<label>UserId</label><input id="lu" autocapitalize="none" autocomplete="username" data-nocaps>
+<label>Password</label><input id="lp" type="password" autocomplete="current-password">
+<button class="p" id="lb">Masuk</button></div></main></div>
+
+<div id="app" class="hide">
+<div id="dash" class="hide"><div class="dh"><div class="dw"><div class="dt"><div><div class="dtt">Portal Produksi</div><div class="dg" id="dg"></div><div id="dst" class="dst"></div><button class="s" id="dqi" style="margin-top:10px">✍️ Input Produksi</button></div>
+<div class="dtr"><button class="bell" id="bell" aria-label="Notifikasi">🔔<span id="bdg" class="hide">0</span></button><span class="av" id="av"></span></div></div></div></div>
+<div class="dw"><div class="sbw"><span>🔍</span><input id="dsr" type="search" placeholder="Cari menu atau informasi..." autocomplete="off"></div>
+<div class="sh2"><h3>Quick Access</h3><a href="#" id="dall">Lihat Semua</a></div><div id="dgrid"></div><div class="agw"><div class="card" style="margin-top:20px"><div class="sh2"><h3>Jadwal Terdekat</h3></div><div id="agl"></div><a href="#" id="agm" style="color:var(--pu);font-weight:600;font-size:14px;text-decoration:none;display:inline-block;margin-top:8px">Lihat semua jadwal →</a></div></div></div></div>
+<nav id="bn"><button data-b="home"><span>🏠</span>Beranda</button><button data-b="input"><span>✍️</span>Input</button><button data-b="plan"><span>📅</span><em style="font-style:normal" id="bnp">Jadwal</em></button><button data-b="akun"><span>👤</span>Akun</button></nav>
+<header id="oh"><b>Laporan Produksi</b><span><span id="who"></span> <button class="s" id="homeb">Beranda</button> <button class="s" id="akunb">Akun</button> <button class="s" id="out">Keluar</button></span></header>
+<div id="bar"></div><nav id="nav"></nav>
+<main id="mn">
+  <div id="akun" class="hide">
+    <div class="card"><h2>Akun saya</h2><label>Nama</label><input id="an"><button class="p" id="sn">Simpan nama</button>
+    <label>Password lama</label><input id="pl" type="password" autocomplete="current-password"><label>Password baru (min. 6 karakter)</label><input id="pb" type="password" autocomplete="new-password">
+    <label>Ulangi password baru</label><input id="pu" type="password" autocomplete="new-password"><button class="p" id="sp">Ganti password</button></div>
+    <div class="card hide" id="adm"><h2>Kelola user</h2><div class="tw" id="ut"></div>
+    <label>UserId</label><input id="uu" autocapitalize="none" data-nocaps><label>Nama</label><input id="un"><label>Bagian</label><select id="ub"></select>
+    <label>Role</label><select id="ur"><option>operator</option><option>ppic</option><option>manajer</option><option>admin</option></select>
+    <label>Aktif</label><select id="ua"><option>Y</option><option>N</option></select>
+    <label>Password (kosongkan jika tidak diubah)</label><input id="up" type="password" autocomplete="new-password"><button class="p" id="su">Simpan user</button></div>
+  </div>
+
+  <div id="plan" class="hide"><div class="row" id="ptabs" style="margin-bottom:12px;flex-wrap:wrap"></div><div id="pbody"></div></div>
+
+  <div id="sec">
+    <div id="res"></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <h2 id="tt" style="margin:0"></h2>
+        <span class="mut" id="pgt" style="font-size:12px;font-weight:600"></span>
+      </div>
+      <div class="pgb"><i id="pgb"></i></div>
+      <div id="drb" class="hide mut" style="font-size:13px;margin-top:6px">Draft dipulihkan (belum dikirim). <a href="#" id="drx">Hapus draft</a></div>
+      <div class="btns" style="margin-top:10px">
+        <button class="s" id="dup" type="button" title="Salin isian terakhir">📋 Duplikasi</button>
+        <button class="s" id="sdr" type="button" title="Simpan sementara di perangkat">💾 Draft</button>
+        <button class="s" id="rst" type="button" title="Kosongkan form">↺ Reset</button>
+      </div>
+      <div id="form"></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:14px;cursor:pointer;min-height:44px">
+        <input type="checkbox" id="kp" style="width:22px;min-height:22px;margin:0" checked>
+        <span>Pertahankan spesifikasi untuk input berikutnya</span>
+      </label>
+      <div class="actbar">
+        <div class="btns" style="margin-top:0">
+          <button class="p" id="save">Simpan</button>
+          <button class="p" id="sagain" style="background:var(--ok)">Simpan &amp; Lagi</button>
+        </div>
+        <button class="s hide" id="cancel" style="width:100%;margin-top:8px">Batal edit</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Riwayat input</h2>
+      <div class="row"><input type="date" id="hd" aria-label="Tanggal"><select id="hs" aria-label="Shift"><option value="">Semua shift</option><option>1</option><option>2</option></select></div>
+      <div class="row" style="margin-top:8px"><input id="hq" type="search" placeholder="Cari No. SPK, ukuran, type, keterangan..."><input id="ho" class="hide" placeholder="UserId operator" data-nocaps></div>
+      <div class="mut" id="cnt" style="font-size:13px;margin:8px 0"></div>
+      <div id="tbl"></div>
+    </div>
+  </div>
+</main></div>
+
+<div id="modal"><div class="card" style="max-width:380px;width:100%;margin:0"><div id="mm" style="white-space:pre-wrap"></div><div class="row" style="margin-top:14px"><button class="s" id="mn">Batal</button><button class="p" id="my" style="margin:0">Lanjut</button></div></div></div>
+<div id="toast"></div>
+<datalist id="dl-uk"></datalist><datalist id="dl-type"></datalist>
+
+<script>
+const $=s=>document.querySelector(s);
+const S=(k,t,x={})=>({k,t,...x});
+const T=S('Tanggal','d'),SH=S('Shift','h'),OP=S('Nama Operator','o'),KET=S('Ket','t',{opt:1});
+const UK=k=>S(k,'n',{dl:'dl-uk'}),TY=S('Type Mattress','y');
+const CFG={
+ POKET_SPRING:{n:'Poket Spring',f:[T,SH,OP,S('Tinggi Coil','s',{o:[12,16,18,20]}),S('Panjang Koil','n',{ph:'mis. 30 atau 31'}),S('Unit','i'),S('Diameter','n',{opt:1}),S('Keterangan','t',{opt:1}),S('Kawat','n',{opt:1}),S('Non Woven','n',{opt:1}),S('Reject (kg)','n',{opt:1}),S('Masalah','t',{opt:1})]},
+ TEKUK_LIST:{n:'Tekuk List',f:[T,SH,OP,UK('Panjang'),UK('Lebar'),S('Lebar Busa Hard','s',{o:['5','7','FULL PER']}),S('Qty','i'),S('Uk. List','a'),KET]},
+ LEM_POKET:{n:'Lem Poket',f:[T,SH,OP,UK('Panjang Mattress'),UK('Lebar Mattress'),S('Tinggi Coil','s',{o:[12,16,18,20]}),S('Type Spring','s',{o:['5','7','FULL PER']}),S('Qty','i'),KET]},
+ PMR:{n:'PMR',f:[T,SH,OP,S('No. SPK','v'),S('Item SPK','w'),S('Type Mattress','m'),S('Panjang','m'),S('Lebar','m'),S('Tinggi Mattress','m',{opt:1}),S('Info SPK','f',{opt:1}),S('Qty Jadi','i'),S('Qty Reject','j',{opt:1}),KET]},
+ RAKIT_MATTRESS:{n:'Rakit Mattress',f:[T,SH,OP,TY,UK('Panjang'),UK('Lebar'),S('Qty','i'),S('Detail Perakitan','r',{opt:1}),S('Bagian Dirakit','x',{opt:1}),S('Inner Layer','x',{opt
