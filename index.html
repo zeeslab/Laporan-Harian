@@ -651,10 +651,10 @@ $('#su').onclick=async()=>{try{await api({action:'simpanUser',UserId:$('#uu').va
 const PW=['ppic','manajer','admin'];let ptab='',spkRows=[],spkEd=null;
 function showPlan(){$('#sec').classList.add('hide');$('#akun').classList.add('hide');$('#plan').classList.remove('hide');
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',!!b.dataset.p));
- const tabs=PW.includes(U.role)?['SO','SPK','Jadwal','Beban','Progres','Bahan','BOM']:['Rencana','Progres'];
- $('#ptabs').innerHTML=tabs.map(t=>`<button class="s" data-t="${t}">${t==='Rencana'?'Rencana hari ini':t==='BOM'?'Master BOM':t==='SO'?'SO (Sales Order)':t}</button>`).join('');ptab=tabs[0];ptabLoad()}
+ const tabs=PW.includes(U.role)?['SO','SPK','Jadwal','Beban','Progres','Bahan','BOM','ListItem']:['Rencana','Progres','ListItem'];
+ $('#ptabs').innerHTML=tabs.map(t=>`<button class="s" data-t="${t}">${t==='Rencana'?'Rencana hari ini':t==='BOM'?'Master BOM':t==='SO'?'SO (Sales Order)':t==='ListItem'?'List Item':t}</button>`).join('');ptab=tabs[0];ptabLoad()}
 $('#ptabs').onclick=e=>{if(e.target.dataset.t){ptab=e.target.dataset.t;ptabLoad()}};
-const PT={SO:pSo,SPK:pSpk,Jadwal:pJdw,Beban:pBeban,Progres:pProg,Bahan:pBahan,BOM:pBom,Rencana:pRen};
+const PT={SO:pSo,SPK:pSpk,Jadwal:pJdw,Beban:pBeban,Progres:pProg,Bahan:pBahan,BOM:pBom,ListItem:pListItem,Rencana:pRen};
 async function ptabLoad(){document.querySelectorAll('#ptabs button').forEach(b=>b.style.fontWeight=b.dataset.t===ptab?'700':'400');$('#pbody').innerHTML='<p class="mut">Memuat...</p>';
  try{await PT[ptab]()}catch(e){$('#pbody').innerHTML=`<p>${e.server?e.message:'Offline: data tidak dapat dimuat.'}</p>`}}
 const tbl=(h,r)=>r.length?`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.join('')}</table></div>`:'<p class="mut">Belum ada data.</p>';
@@ -684,16 +684,49 @@ async function pSpk(){spkP=(await api({action:'spkParentList'})).rows;
  $('#pbody').innerHTML=`<div class="card"><h2 id="spkT">SPK baru</h2><label>Tanggal <b class="rq">*</b></label><input id="sp_t" type="date"><label>No. SPK <b class="rq">*</b></label><input id="sp_n" placeholder="mis. SPK-001" autocomplete="off">
  <h3 style="margin:16px 0 0;font-size:16px">Daftar mattress</h3><datalist id="dl-so"></datalist><div class="tw"><table id="sltb"><thead><tr><th>#</th><th>Nama Mattress *</th><th>No. SO</th><th>Qty PO *</th><th>Qty SPK *</th><th>Customer</th><th>Keterangan</th><th>Panjang *</th><th>Lebar *</th><th>Tinggi (cm)</th><th>Tgl Target *</th><th></th></tr></thead><tbody id="sl"></tbody></table></div><p class="mut hint-kb" style="font-size:13px;margin:6px 0 0">Tab/Enter pindah kolom; Enter di kolom terakhir menambah baris baru. Nama mattress yang belum ada di daftar tetap bisa diketik dan disimpan. ⎘ = salin baris. Prioritas otomatis dari tanggal target.</p><button type="button" class="s" id="sp_a" style="margin-top:10px;width:100%">+ Tambah baris mattress</button>
  <button class="p" id="spkS">Simpan SPK</button><button class="s hide" id="spkC" style="width:100%;margin-top:8px">Batal / SPK baru</button></div>
- <div class="card"><h2>Daftar SPK</h2><input id="sp_q" type="search" placeholder="Cari No. SPK, mattress, customer..." autocomplete="off" style="margin-bottom:8px"><div id="sp_l"></div>
+ <div class="card"><h2>Daftar SPK</h2>
+ <input id="sp_q" type="search" placeholder="Cari No. SPK, mattress, customer, No. SO..." autocomplete="off" style="margin-bottom:8px">
+ <div class="row" style="margin-bottom:8px">
+   <select id="sp_fp" aria-label="Filter Prioritas">
+     <option value="ALL">Semua Prioritas</option>
+     <option value="P1">Prioritas 1 (Tertinggi)</option>
+     <option value="P2">Prioritas 2</option>
+     <option value="P3">Prioritas 3</option>
+     <option value="P4PLUS">Prioritas 4+</option>
+   </select>
+   <select id="sp_sort" aria-label="Urutkan SPK">
+     <option value="PRIO_ASC" selected>Urutkan: Prioritas Tertinggi</option>
+     <option value="TARGET_ASC">Urutkan: Tgl Target Terdekat</option>
+     <option value="SPK_ASC">Urutkan: No. SPK (A-Z)</option>
+     <option value="NEWEST">Urutkan: Terbaru Input</option>
+   </select>
+ </div>
+ <div id="sp_l"></div>
  <button class="s" style="width:100%;margin-top:10px" id="jall">Susun ulang SEMUA jadwal</button><div id="pmsg"></div></div>`;
  spkForm({},null,'SPK baru');
- $('#sp_a').onclick=addLine;api({action:'soNos'}).then(r=>{soNos=r.rows||[];const d=$('#dl-so');if(d)d.innerHTML=soNos.map(x=>`<option value="${esc(x.no)}">${esc(x.cust)}</option>`).join('')}).catch(()=>{});$('#sl').addEventListener('change',e=>{if(!e.target.classList.contains('l-so'))return;const m=soNos.find(x=>x.no===e.target.value.trim()),r=e.target.closest('tr');if(m&&m.cust&&!gv(r,'.l-cu'))r.querySelector('.l-cu').value=m.cust});$('#sl').onkeydown=e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const k=[...document.querySelectorAll('#sl input')],i=k.indexOf(e.target);k[i+1]?k[i+1].focus():addLine()};$('#spkC').onclick=()=>spkForm({},null,'SPK baru');$('#sp_q').oninput=spkDraw;$('#spkS').onclick=spkSave;
+ $('#sp_a').onclick=addLine;api({action:'soNos'}).then(r=>{soNos=r.rows||[];const d=$('#dl-so');if(d)d.innerHTML=soNos.map(x=>`<option value="${esc(x.no)}">${esc(x.cust)}</option>`).join('')}).catch(()=>{});$('#sl').addEventListener('change',e=>{if(!e.target.classList.contains('l-so'))return;const m=soNos.find(x=>x.no===e.target.value.trim()),r=e.target.closest('tr');if(m&&m.cust&&!gv(r,'.l-cu'))r.querySelector('.l-cu').value=m.cust});$('#sl').onkeydown=e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const k=[...document.querySelectorAll('#sl input')],i=k.indexOf(e.target);k[i+1]?k[i+1].focus():addLine()};$('#spkC').onclick=()=>spkForm({},null,'SPK baru');$('#sp_q').oninput=spkDraw;$('#sp_fp').onchange=spkDraw;$('#sp_sort').onchange=spkDraw;$('#spkS').onclick=spkSave;
  $('#jall').onclick=async()=>{if(await ask('Semua jadwal disusun ulang menurut prioritas. Penggeseran manual akan hilang. Lanjutkan?'))runJ({semua:true})};spkDraw()}
-function spkDraw(){const q=$('#sp_q').value.trim().toLowerCase(),v=spkP.map((p,i)=>[p,i]).filter(([p])=>!q||[p['No. SPK'],p.Tanggal].concat(p.items.map(x=>x['Type Mattress']+' '+(x.Customer||'')+' '+(x['No. SO']||''))).join(' ').toLowerCase().includes(q));
- $('#sp_l').innerHTML=v.length?v.map(([p,i])=>{const tot=p.items.reduce((a,x)=>a+Number(x['Qty Target']||0),0);
-  return `<details class="card" style="padding:10px"><summary style="min-height:44px;display:flex;flex-direction:column;justify-content:center"><b>${esc(p['No. SPK'])}</b><span class="mut" style="font-size:13px">${esc(p.Tanggal)}${[...new Set(p.items.map(x=>x['No. SO']).filter(Boolean))].length?' · SO '+esc([...new Set(p.items.map(x=>x['No. SO']).filter(Boolean))].join(', ')):''} · ${p.items.length} item · Qty SPK ${tot}</span></summary>
-  ${tbl(['Nama Mattress','No. SO','Uk.','Qty PO','Qty SPK','Customer','Target','Prio.','Ket.'],p.items.map(x=>`<tr><td>${esc(x['Type Mattress'])}</td><td>${esc(x['No. SO']||'')}</td><td>${esc(x.Panjang)}x${esc(x.Lebar)}${x['Tinggi Mattress']?'x'+esc(x['Tinggi Mattress']):''}</td><td>${esc(x['Qty PO']??'')}</td><td>${esc(x['Qty Target'])}</td><td>${esc(x.Customer)}</td><td>${esc(x['Tanggal Target'])}</td><td>${esc(x.Prioritas??'')}</td><td>${esc(x.Catatan)}</td></tr>`))}
-  <div class="btns"><button class="s" onclick="spkE(${i})">Edit</button><button class="s" onclick="spkDup(${i})">Duplikat</button><button class="s" onclick="spkD(${i})">Hapus</button><button class="s" onclick="jb(${i})">Buat jadwal</button></div></details>`}).join(''):'<p class="mut">Belum ada SPK.</p>'}
+function spkMinPrio(p){const ns=(p.items||[]).map(x=>Number(x.Prioritas)).filter(n=>n>0);return ns.length?Math.min(...ns):999999}
+function spkMinTarget(p){const ts=(p.items||[]).map(x=>x['Tanggal Target']).filter(Boolean).sort();return ts[0]||'9999-12-31'}
+function spkDraw(){
+ const q=$('#sp_q').value.trim().toLowerCase(), fp=($('#sp_fp')?$('#sp_fp').value:'ALL'), srt=($('#sp_sort')?$('#sp_sort').value:'PRIO_ASC');
+ const v=spkP.map((p,i)=>[p,i]).filter(([p])=>{
+   const mp=spkMinPrio(p);
+   if(fp==='P1'&&mp!==1)return false;
+   if(fp==='P2'&&mp!==2)return false;
+   if(fp==='P3'&&mp!==3)return false;
+   if(fp==='P4PLUS'&&(mp<4||mp>=999999))return false;
+   return !q||[p['No. SPK'],p.Tanggal].concat(p.items.map(x=>x['Type Mattress']+' '+(x.Customer||'')+' '+(x['No. SO']||''))).join(' ').toLowerCase().includes(q);
+ });
+ if(srt==='PRIO_ASC')v.sort((a,b)=>(spkMinPrio(a[0])-spkMinPrio(b[0]))||(spkMinTarget(a[0])<spkMinTarget(b[0])?-1:1));
+ else if(srt==='TARGET_ASC')v.sort((a,b)=>(spkMinTarget(a[0])<spkMinTarget(b[0])?-1:spkMinTarget(a[0])>spkMinTarget(b[0])?1:0)||(spkMinPrio(a[0])-spkMinPrio(b[0])));
+ else if(srt==='SPK_ASC')v.sort((a,b)=>String(a[0]['No. SPK']).localeCompare(String(b[0]['No. SPK']),undefined,{numeric:true}));
+ $('#sp_l').innerHTML=v.length?v.map(([p,i])=>{const tot=p.items.reduce((a,x)=>a+Number(x['Qty Target']||0),0),mp=spkMinPrio(p);
+  const pBadge=mp<999999?`<span class="badge ${mp===1?'bad':mp===2?'warn':''}">P${mp}</span> `:'';
+  const sortedItems=[...p.items].sort((a,b)=>(Number(a.Prioritas)||999999)-(Number(b.Prioritas)||999999));
+  return `<details class="card" style="padding:10px"><summary style="min-height:44px;display:flex;flex-direction:column;justify-content:center"><div>${pBadge}<b>${esc(p['No. SPK'])}</b></div><span class="mut" style="font-size:13px">${esc(p.Tanggal)}${[...new Set(p.items.map(x=>x['No. SO']).filter(Boolean))].length?' · SO '+esc([...new Set(p.items.map(x=>x['No. SO']).filter(Boolean))].join(', ')):''} · ${p.items.length} item · Qty SPK ${tot}</span></summary>
+  ${tbl(['Nama Mattress','No. SO','Uk.','Qty PO','Qty SPK','Customer','Target','Prio.','Ket.'],sortedItems.map(x=>`<tr><td>${esc(x['Type Mattress'])}</td><td>${esc(x['No. SO']||'')}</td><td>${esc(x.Panjang)}x${esc(x.Lebar)}${x['Tinggi Mattress']?'x'+esc(x['Tinggi Mattress']):''}</td><td>${esc(x['Qty PO']??'')}</td><td>${esc(x['Qty Target'])}</td><td>${esc(x.Customer)}</td><td>${esc(x['Tanggal Target'])}</td><td><b>${esc(x.Prioritas??'')}</b></td><td>${esc(x.Catatan)}</td></tr>`))}
+  <div class="btns"><button class="s" onclick="spkE(${i})">Edit</button><button class="s" onclick="spkDup(${i})">Duplikat</button><button class="s" onclick="spkD(${i})">Hapus</button><button class="s" onclick="jb(${i})">Buat jadwal</button></div></details>`}).join(''):'<p class="mut">Belum ada SPK untuk filter ini.</p>'}
 async function spkSave(){const items=[...document.querySelectorAll('#sl .sl')].map(e=>({ID:e.dataset.id||undefined,'Type Mattress':gv(e,'.l-tm'),'No. SO':gv(e,'.l-so'),'Qty PO':gv(e,'.l-po'),'Qty Target':gv(e,'.l-qs'),Customer:gv(e,'.l-cu'),Catatan:gv(e,'.l-ct'),Panjang:gv(e,'.l-p').replace(',','.'),Lebar:gv(e,'.l-l').replace(',','.'),'Tinggi Mattress':gv(e,'.l-h').replace(',','.'),'Tanggal Target':gv(e,'.l-tt')})),no=$('#sp_n').value.trim();
  if(!no)return toast('No. SPK wajib diisi.',false);if(!$('#sp_t').value)return toast('Tanggal wajib diisi.',false);
  const b=$('#spkS');b.disabled=true;try{await api({action:'spkParentSimpan',id:spkEd?spkEd.id:'',oldNo:spkEd?spkEd.oldNo:'',tanggal:$('#sp_t').value,noSpk:no,items});toast('SPK tersimpan');pSpk()}catch(e){toast(e.message,false);b.disabled=false}}
@@ -830,11 +863,104 @@ async function pBeban(){const j=await api({action:'beban',hari:14});
 /* Progres */
 async function pProg(){const j=await api({action:'progres'});
  $('#pbody').innerHTML=`<div class="card"><h2>Progres SPK: rencana vs aktual</h2>${tbl(['SPK','Type','Uk.','Bagian','Rencana','Aktual','%','Target',''],j.rows.map(o=>`<tr class="${o.terlambat?'bad':''}"><td>${o.spk}</td><td>${o.type}</td><td>${o.ukuran}</td><td>${o.bagian}</td><td>${o.rencana}</td><td>${o.aktual}</td><td>${pct(o.aktual,o.rencana)}</td><td>${o.target}</td><td>${o.terlambat?'TERLAMBAT':''}</td></tr>`))}<p class="mut">Aktual diambil dari input harian yang cocok dengan bagian, type, dan ukuran. Poket Spring dihitung per hari tanpa memisahkan SPK.</p></div>`}
-/* Bahan */
+/* Bahan & Rumus Pemakaian Bahan (MASTER_VALIDASI) */
 async function pBahan(){const l=(await api({action:'spkList'})).rows,n=[...new Set(l.map(x=>x['No. SPK']))];
- $('#pbody').innerHTML=`<div class="card"><h2>Kebutuhan bahan</h2><label>No. SPK</label><select id="bs">${opts(n,'')}</select><button class="p" id="bg">Hitung kebutuhan</button><div id="bout"></div></div>`;
+ $('#pbody').innerHTML=`<div class="card"><h2>Kebutuhan bahan &amp; rumus potong</h2><label>No. SPK</label><select id="bs">${opts(n,'')}</select><button class="p" id="bg">Hitung kebutuhan</button><div id="bout"></div></div>`;
  $('#bg').onclick=async()=>{try{const j=await api({action:'bahan',noSpk:$('#bs').value});
-  $('#bout').innerHTML=tbl(['Bahan','Satuan','Perlu','Stok','Kurang'],j.rows.map(x=>`<tr class="${x.kurang>0?'bad':''}"><td>${x.bahan}</td><td>${x.satuan}</td><td>${x.perlu}</td><td>${x.stok??'(belum ada)'}</td><td>${x.kurang??'-'}</td></tr>`))+(j.tanpaBom.length?`<p class="mut">Belum ada BOM untuk: ${j.tanpaBom.join(', ')}</p>`:'')}catch(e){toast(e.message,false)}}}
+  const rHtml=(j.rumus&&j.rumus.length)?`<h3 style="margin:16px 0 8px;font-size:15px">Rumus Pemakaian Bahan (Master Validasi)</h3>`+tbl(['Item SPK','Qty','Komponen','Ukuran Potong','Total Kebutuhan','Satuan'],j.rumus.map(x=>`<tr><td>${esc(x.item)}</td><td>${esc(x.qtySpk)}</td><td><b>${esc(x.komponen)}</b></td><td>${esc(x.ukuranPotong)}</td><td><b>${esc(x.kebutuhan)}</b></td><td>${esc(x.satuan)}</td></tr>`)):'';
+  const bHtml=`<h3 style="margin:16px 0 8px;font-size:15px">Kebutuhan BOM &amp; Stok</h3>`+tbl(['Bahan','Satuan','Perlu','Stok','Kurang'],j.rows.map(x=>`<tr class="${x.kurang>0?'bad':''}"><td>${esc(x.bahan)}</td><td>${esc(x.satuan)}</td><td>${x.perlu}</td><td>${x.stok??'(belum ada)'}</td><td>${x.kurang??'-'}</td></tr>`));
+  $('#bout').innerHTML=rHtml+bHtml+(j.tanpaBom.length?`<p class="mut">Belum ada BOM untuk: ${esc(j.tanpaBom.join(', '))}</p>`:'')}catch(e){toast(e.message,false)}}}
+/* List Item / Master Bahan + Foto Kualitas Terjaga */
+let liRows=[],liEd=null,liFoto={base64:'',mime:''};
+function prepareItemImg(file){
+ return new Promise((resolve,reject)=>{
+  if(!file)return resolve({base64:'',mime:''});
+  const maxDirect=1.5*1024*1024,rd=new FileReader();
+  rd.onload=e=>{
+   const url=e.target.result;
+   if(file.size<=maxDirect)return resolve({base64:url,mime:file.type||'image/jpeg'});
+   const img=new Image();
+   img.onload=()=>{
+    const maxD=1200;let w=img.width,h=img.height;
+    if(w>maxD||h>maxD){if(w>=h){h=Math.round(h*maxD/w);w=maxD}else{w=Math.round(w*maxD/h);h=maxD}}
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,w,h);
+    const outMime=file.type==='image/png'?'image/png':'image/jpeg';
+    resolve({base64:outMime==='image/png'?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',0.92),mime:outMime});
+   };
+   img.onerror=reject;img.src=url;
+  };
+  rd.onerror=reject;rd.readAsDataURL(file);
+ });
+}
+function liForm(x,oldItem){
+ x=x||{};liEd=oldItem||null;liFoto={base64:'',mime:''};
+ $('#liT').textContent=oldItem?'Edit Item: '+oldItem:'Tambah Item Bahan';
+ $('#li_c').value=x.Category||'';$('#li_s').value=x['Sub Kategori']||'';$('#li_i').value=x.Item||'';
+ $('#li_u').value=x.Satuan||'';$('#li_k').value=x.Stok??'';$('#li_a').value=x.Aktif||'Y';$('#li_f').value='';
+ const pv=$('#li_pv');
+ if(x['Foto URL']){pv.src=x['Foto URL'];pv.classList.remove('hide')}else{pv.src='';pv.classList.add('hide')}
+ $('#li_x').classList.toggle('hide',!oldItem);
+}
+async function pListItem(){
+ const r=await api({action:'itemList'});liRows=r.rows||[];
+ const canEdit=PW.includes(U.role);
+ const cats=[...new Set(liRows.map(x=>x.Category).filter(Boolean))].sort();
+ const subs=[...new Set(liRows.map(x=>x['Sub Kategori']).filter(Boolean))].sort();
+ $('#pbody').innerHTML=`${canEdit?`<div class="card"><h2 id="liT">Tambah Item Bahan</h2>
+  <div class="row">
+   <div><label>Category <b class="rq">*</b></label><input id="li_c" list="dl-lic" placeholder="mis. KAIN / FOAM"><datalist id="dl-lic">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+   <div><label>Sub Kategori</label><input id="li_s" list="dl-lis" placeholder="mis. KNITTING / HDP"><datalist id="dl-lis">${subs.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
+  </div>
+  <label>Nama Item / Ukuran <b class="rq">*</b></label><input id="li_i" placeholder="mis. KAIN KNITTING JACQUARD L.210">
+  <div class="row">
+   <div><label>Satuan</label><input id="li_u" placeholder="ROLL / METER / LBR / PCS"></div>
+   <div><label>Stok Saat Ini</label><input id="li_k" type="number" step="any" placeholder="0"></div>
+   <div><label>Aktif</label><select id="li_a"><option value="Y">Y</option><option value="N">N</option></select></div>
+  </div>
+  <label>Foto Barang <span class="mut">(kualitas tajam terjaga)</span></label>
+  <input id="li_f" type="file" accept="image/*">
+  <img id="li_pv" class="hide" style="margin-top:8px;max-height:130px;border-radius:10px;border:1px solid var(--br);object-fit:cover" alt="Preview foto">
+  <button class="p" id="li_sv">Simpan Item</button>
+  <button class="s hide" id="li_x" style="width:100%;margin-top:8px">Batal Edit</button>
+ </div>`:''}
+ <div class="card">
+  <h2>List Item &amp; Katalog Bahan</h2>
+  <div class="row" style="margin-bottom:8px">
+   <select id="li_fc"><option value="">Semua Category</option>${cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
+   <select id="li_fs"><option value="">Semua Sub Kategori</option>${subs.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select>
+  </div>
+  <input id="li_q" type="search" placeholder="Cari nama item, ukuran, category..." style="margin-bottom:8px">
+  <div class="mut" id="li_cnt" style="font-size:13px;margin-bottom:8px"></div>
+  <div class="tw" id="li_tbl"></div>
+ </div>`;
+ if(canEdit){
+  liForm({},null);
+  $('#li_f').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{liFoto=await prepareItemImg(f);const pv=$('#li_pv');pv.src=liFoto.base64;pv.classList.remove('hide')}catch(err){toast('Gagal membaca gambar',false)}};
+  $('#li_x').onclick=()=>liForm({},null);
+  $('#li_sv').onclick=async()=>{
+   const data={Category:$('#li_c').value.trim(),'Sub Kategori':$('#li_s').value.trim(),Item:$('#li_i').value.trim(),Satuan:$('#li_u').value.trim(),Stok:$('#li_k').value.trim(),Aktif:$('#li_a').value,'Foto URL':($('#li_pv').src&&!$('#li_pv').classList.contains('hide')&&!liFoto.base64)?$('#li_pv').src:'',fotoBase64:liFoto.base64,fotoMime:liFoto.mime};
+   if(!data.Category||!data.Item)return toast('Category dan Nama Item wajib diisi.',false);
+   const b=$('#li_sv');b.disabled=true;
+   try{await api({action:'itemSimpan',oldItem:liEd||'',data});toast('Item bahan tersimpan');pListItem()}catch(e){toast(e.message,false);b.disabled=false}
+  };
+ }
+ $('#li_fc').onchange=()=>{const c=$('#li_fc').value;const subF=[...new Set(liRows.filter(x=>!c||x.Category===c).map(x=>x['Sub Kategori']).filter(Boolean))].sort();$('#li_fs').innerHTML='<option value="">Semua Sub Kategori</option>'+subF.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');liDraw()};
+ $('#li_fs').onchange=liDraw;$('#li_q').oninput=liDraw;liDraw();
+}
+function liDraw(){
+ const fc=$('#li_fc').value,fs=$('#li_fs').value,q=$('#li_q').value.trim().toLowerCase(),canEdit=PW.includes(U.role);
+ const v=liRows.map((x,i)=>[x,i]).filter(([x])=>(!fc||x.Category===fc)&&(!fs||x['Sub Kategori']===fs)&&(!q||[x.Category,x['Sub Kategori'],x.Item,x.Satuan].join(' ').toLowerCase().includes(q)));
+ $('#li_cnt').textContent=`Menampilkan ${v.length} dari ${liRows.length} item`;
+ $('#li_tbl').innerHTML=v.length?`<table><thead><tr><th>Foto</th><th>Category</th><th>Sub Kategori</th><th>Item / Ukuran</th><th>Satuan</th><th>Stok</th>${canEdit?'<th></th>':''}</tr></thead><tbody>`+
+  v.map(([x,i])=>{
+   const img=x['Foto URL']?`<img src="${esc(x['Foto URL'])}" onclick="window.open('${esc(x['Foto URL'])}','_blank')" style="width:46px;height:46px;object-fit:cover;border-radius:8px;cursor:zoom-in;border:1px solid var(--br)" alt="Foto">`:`<div style="width:46px;height:46px;border-radius:8px;background:var(--bg);border:1px dashed var(--br);display:grid;place-items:center;font-size:11px;color:var(--mut)">No Pic</div>`;
+   const stBadge=x.Stok===null?'<span class="mut">-</span>':(x.Stok<=0?`<span class="badge bad">${x.Stok}</span>`:`<span class="badge ok">${x.Stok}</span>`);
+   return `<tr><td>${img}</td><td>${esc(x.Category)}</td><td>${esc(x['Sub Kategori'])}</td><td><b>${esc(x.Item)}</b></td><td>${esc(x.Satuan)}</td><td>${stBadge}</td>${canEdit?`<td class="tact"><button class="s" onclick="liEdit(${i})">Edit</button><button class="s" onclick="liDel(${i})">Hapus</button></td>`:''}</tr>`;
+  }).join('')+'</tbody></table>':'<p class="mut">Tidak ada item yang cocok.</p>';
+}
+window.liEdit=i=>{const x=liRows[i];liForm(x,x.Item);scrollTo(0,0)};
+window.liDel=async i=>{const x=liRows[i];if(!await ask('Hapus item "'+x.Item+'"?'))return;try{await api({action:'itemHapus',item:x.Item});toast('Item dihapus');pListItem()}catch(e){toast(e.message,false)}};
 /* Rencana hari ini (operator) */
 async function pRen(){const j=await api({action:'rencana',bagian:U.bagian==='SEMUA'?(CFG[cur]?cur:'POKET_SPRING'):undefined});
  $('#pbody').innerHTML=`<div class="card"><h2>Rencana hari ini: ${CFG[j.bagian]?CFG[j.bagian].n:j.bagian}</h2>${tbl(['SPK','Type','Uk.','Shift','Rencana','Realisasi'],j.rows.map(x=>`<tr><td>${x.spk}</td><td>${x.type}</td><td>${x.ukuran}</td><td>${x.shift}</td><td>${x.rencana}</td><td>${x.realisasi}</td></tr>`))}</div>`}
