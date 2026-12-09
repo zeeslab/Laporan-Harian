@@ -481,7 +481,7 @@ function fld(f,v){const id=fid(f.k),x=v[f.k]??'',req=!f.opt&&!['a','q','o'].incl
  case'j':c=`<input id="${id}" type="text" inputmode="numeric" autocomplete="off" value="${esc(x)}" placeholder="0">`;break;
  case'a':c=`<input id="${id}" readonly placeholder="otomatis">`;break;
  case'q':c=`<div id="slots"></div><div class="btns"><button type="button" class="s" id="addb">+ Tambah bahan</button><button type="button" class="s" id="rmb">− Hapus bahan</button></div><div class="mut" id="bcnt" style="font-size:13px;margin-top:6px"></div><div class="er" id="e_slots"></div>`;break;
- default:if(LT[f.t])c=`<input id="${id}" list="${LT[f.t]}" value="${esc(x)}" autocomplete="off" placeholder="Ketik untuk mencari">`;else c=`<input id="${id}" value="${esc(x)}" placeholder="${f.opt?'Opsional':''}">`}
+ default:if(LT[f.t])c=`<input id="${id}" list="${LT[f.t]}" value="${esc(x)}" autocomplete="off" placeholder="Ketik untuk mencari">`;else c=`<input id="${id}" value="${esc(x)}" placeholder="${f.opt?'Opsional':''}">`;if(f.t==='y')c=c.replace('placeholder="Ketik untuk mencari"','placeholder="Pilih / ketik tipe baru"')}
  return `<div class="fg" data-k="${f.k}">${['r','f'].includes(f.t)?'':l}${c}<div class="er" id="e_${id}"></div></div>`}
 function build(v){v={...keep,...v};$('#cancel').classList.toggle('hide',!editId);['#sagain','#dup'].forEach(s=>$(s).classList.toggle('hide',!!editId));
  const fs=CFG[cur].f,L=LD();
@@ -509,7 +509,7 @@ function calc(){ // pratinjau saja; server menghitung ulang
 function chk(f,x){if(['a','q','o','x','r','m','f'].includes(f.t))return'';if(f.t==='j'){if(x===''||x===undefined)return'';const n=Number(x);return Number.isInteger(n)&&n>=0?'':'Isi bilangan bulat 0 atau lebih, contoh 0'}if(!x)return f.opt?'':'Wajib diisi.';
  if(f.t==='n'){const n=N(x);if(isNaN(n)||n<0)return'Isi angka saja tanpa satuan, contoh 12.5'}
  if(f.t==='i'){const n=Number(x);if(!Number.isInteger(n)||n<=0)return'Isi bilangan bulat lebih dari 0, contoh 10'}
- const L=LD()[f.t];if(L&&L.length&&!L.includes(x))return'Pilih dari daftar yang tersedia.';return''}
+ if(f.t==='y')return'';const L=LD()[f.t];if(L&&L.length&&!L.includes(x))return'Pilih dari daftar yang tersedia.';return''}
 function soft(f,x){const b=M.batas||{},n=N(x);if(!x||isNaN(n))return'';
  if(cur==='PMR'&&f.k==='Qty Jadi'){const it=pmrCur();if(it&&n>it.qty-it.done)return`Melebihi sisa SPK (${Math.max(0,it.qty-it.done)}). Perlu konfirmasi saat simpan.`}
  if(SZ.includes(f.k)&&(n<b.MIN_UKURAN||n>b.MAX_UKURAN))return`Ukuran tidak wajar (wajar ${b.MIN_UKURAN}-${b.MAX_UKURAN}). Perlu konfirmasi saat simpan.`;
@@ -619,7 +619,7 @@ async function send(req,d,again){
  catch(e){if(e.server)throw e;
   if(req.action!=='create')throw new Error('Tidak ada koneksi. Edit/hapus perlu online.');
   setQ([...Q(),{sheet:cur,data:d}]);done('Offline: 1 data masuk antrean sinkronisasi',d,again)}}
-function done(m,d,again){clearTimeout(dt);LSs('last_'+cur,d);LSs('shift',d.Shift);LSs(dk(),null);const was=editId;keep=pick(d);editId=null;$('#drb').classList.add('hide');
+function done(m,d,again){clearTimeout(dt);const nt=String(d['Type Mattress']||'').trim();if(nt&&cur!=='PMR'&&!(M.type||[]).some(x=>String(x).toLowerCase()===nt.toLowerCase())){M.type.push(nt);$('#dl-type').innerHTML=M.type.map(x=>`<option value="${esc(x)}">`).join('')}LSs('last_'+cur,d);LSs('shift',d.Shift);LSs(dk(),null);const was=editId;keep=pick(d);editId=null;$('#drb').classList.add('hide');
  build({});load();bar();if(cur==='PMR')pmrRefresh();
  if(again||was){toast(m);focusFirst()}
  else{$('#res').innerHTML=`<div class="card res"><b>✓ ${esc(m)}</b><div class="btns"><button class="s" id="rl">Kembali ke daftar</button><button class="p" id="ra">Input lagi</button></div></div>`;
