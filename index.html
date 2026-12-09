@@ -411,7 +411,7 @@ function mockApi(b){const L=(k)=>JSON.parse(localStorage.getItem(k)||'[]'),a=b.a
   if(a==='delete'){r.forEach(x=>{if(x.ID===b.id)x.Status='DIHAPUS'})}
   else{const d={...b.data};
    if(b.sheet==='TEKUK_LIST'){const p={'7':16,'5':12,'FULL PER':2}[d['Lebar Busa Hard']];d['Uk. List']=(d.Panjang-p)+'x'+(d.Lebar-p)}
-   if(b.sheet==='QUILTING'){const n=[1,2,3,4,5].filter(i=>d['Bahan '+i]).length;d['Isi Quilting']=[1,2,3,4,5].map(i=>d['Bahan '+i]).filter(Boolean).join('+');d['Qty Layer']=n;d['Total Digunakan']=d.Qty*d.Panjang/100}
+   if(b.sheet==='QUILTING'){const n=[1,2,3,4,5,6,7,8,9,10].filter(i=>d['Bahan '+i]).length;d['Isi Quilting']=[1,2,3,4,5,6,7,8,9,10].map(i=>d['Bahan '+i]).filter(Boolean).join('+');d['Qty Layer']=n;d['Total Digunakan']=d.Qty*d.Panjang/100}
    if(a==='create'){if(!b.force&&r.some(x=>x.Status==='AKTIF'&&x.Tanggal===d.Tanggal&&Object.keys(d).every(h=>['Ket','Keterangan'].includes(h)||String(x[h])===String(d[h]))))return{ok:false,konfirmasi:true,pesan:'Duplikat: data yang sama persis sudah ada.\nLanjutkan simpan?'};
     r.unshift({...d,ID:Math.random().toString(36).slice(2),DibuatOleh:'demo',Status:'AKTIF',Ditandai:''})}
    else r=r.map(x=>x.ID===b.id?{...x,...d}:x)}
@@ -488,10 +488,10 @@ function build(v){v={...keep,...v};$('#cancel').classList.toggle('hide',!editId)
  $('#form').innerHTML=[0,1,2,4,3].map(g=>{const a=fs.filter(f=>gOf(f.k)===g);if(!a.length)return'';const b=a.map(f=>fld(f,v)).join('');
   return g===3?`<details class="grp" ${cur==='QUILTING'||editId||a.some(f=>v[f.k])?'open':''}><summary>${GN[g]}</summary>${b}</details>`:`<fieldset class="grp"><legend>${GN[g]}</legend>${b}</fieldset>`}).join('')
   +['v','p','g','k','z','b'].map(t=>`<datalist id="${LT[t]}">${L[t].map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`).join('');
- if(cur==='QUILTING'){const bh=[1,2,3,4,5].map(i=>v['Bahan '+i]).filter(Boolean);while(bh.length<3)bh.push('');slots=[];bh.forEach(b=>addSlot(b));
-  $('#addb').onclick=()=>{addSlot('');calc()};$('#rmb').onclick=()=>{const s=document.querySelectorAll('#slots .row');if(s.length<=3)return toast('Minimal 3 bahan',false);s[s.length-1].remove();calc();upd();draftSave()}}
+ if(cur==='QUILTING'){const bh=[1,2,3,4,5,6,7,8,9,10].map(i=>v['Bahan '+i]).filter(Boolean);while(bh.length<1)bh.push('');slots=[];bh.forEach(b=>addSlot(b));
+  $('#addb').onclick=()=>{addSlot('');calc()};$('#rmb').onclick=()=>{const s=document.querySelectorAll('#slots .row');if(s.length<=1)return toast('Minimal 1 slot bahan',false);s[s.length-1].remove();calc();upd();draftSave()}}
  calc();upd();if(cur==='RAKIT_MATTRESS')rkInit(v);if(cur==='PMR')pmrInit(v)}
-function addSlot(val){const i=document.querySelectorAll('#slots .row').length;if(i>=5)return toast('Maksimal 5 bahan',false);
+function addSlot(val){const i=document.querySelectorAll('#slots .row').length;if(i>=10)return toast('Maksimal 10 layer bahan',false);
  const cat=Object.keys(M.bahanQuilting).find(c=>M.bahanQuilting[c].includes(val))||'';
  const d=document.createElement('div');d.className='row';d.style.marginTop='6px';
  d.innerHTML=`<select class="c">${opts(Object.keys(M.bahanQuilting),cat)}</select><select class="b">${opts(M.bahanQuilting[cat]||[],val)}</select>`;
@@ -504,7 +504,7 @@ function calc(){ // pratinjau saja; server menghitung ulang
  if(cur==='TEKUK_LIST'){const p={'7':M.batas.PENGURANG_BH7,'5':M.batas.PENGURANG_BH5,'FULL PER':M.batas.PENGURANG_FULLPER}[val('Lebar Busa Hard')],a=N(val('Panjang')),l=N(val('Lebar'));
   set('Uk. List',p!==undefined&&a&&l?(a-p)+'x'+(l-p):'')}
  if(cur==='QUILTING'){const bh=getBahan(),n=bh.length;set('Qty Layer',n||'');set('Total Digunakan',n&&N(val('Qty'))&&N(val('Panjang'))?+(N(val('Qty'))*N(val('Panjang'))/100).toFixed(2):'');
-  $('#bcnt').textContent=`${n} bahan dipilih (min. 3, maks. 5)`+(n?': '+bh.join(' + '):'');if(n>=3)$('#e_slots').textContent=''}}
+  $('#bcnt').textContent=`${n} layer dipilih (opsional, 1-10 layer)`+(n?': '+bh.join(' + '):'');$('#e_slots').textContent=''}}
 /* validasi langsung */
 function chk(f,x){if(['a','q','o','x','r','m','f'].includes(f.t))return'';if(f.t==='j'){if(x===''||x===undefined)return'';const n=Number(x);return Number.isInteger(n)&&n>=0?'':'Isi bilangan bulat 0 atau lebih, contoh 0'}if(!x)return f.opt?'':'Wajib diisi.';
  if(f.t==='n'){const n=N(x);if(isNaN(n)||n<0)return'Isi angka saja tanpa satuan, contoh 12.5'}
@@ -518,12 +518,10 @@ function showErr(f,m,w){const e=$('#e_'+fid(f.k)),i=$('#'+fid(f.k));if(e){e.text
 function fe(el,blur){const g=el.closest&&el.closest('.fg');if(!g)return;const f=CFG[cur].f.find(x=>x.k===g.dataset.k);if(!f)return;
  const m=chk(f,val(f.k));if(m){if(blur)showErr(f,m)}else{const w=soft(f,val(f.k));showErr(f,w,!!w)}}
 function upd(){const rq=CFG[cur].f.filter(f=>!f.opt&&!['a','q','o'].includes(f.t));let n=rq.filter(f=>val(f.k)).length,t=rq.length;
- if(cur==='QUILTING'){t++;if(getBahan().length>=3)n++}
- $('#pgt').textContent=`Wajib terisi ${n} dari ${t}`;$('#pgb').style.width=(t?n/t*100:0)+'%';
+  $('#pgt').textContent=`Wajib terisi ${n} dari ${t}`;$('#pgb').style.width=(t?n/t*100:0)+'%';
  document.querySelectorAll('#form input:not([type=hidden]),#form select').forEach(e=>e.classList.toggle('ok',!!e.value&&!e.readOnly))}
 function validateAll(){let first=null;
  CFG[cur].f.forEach(f=>{const m=chk(f,val(f.k));showErr(f,m||soft(f,val(f.k)),!m);if(m&&!first)first=f});
- if(cur==='QUILTING'&&getBahan().length<3){$('#e_slots').textContent='Pilih minimal 3 bahan (maks. 5).';first=first||{k:'Isi Quilting',t:'q'}}
  if(cur==='RAKIT_MATTRESS'){const m=rkErr(),e=$('#e_rk');if(e)e.textContent=m;if(m&&!first)first={k:'Detail Perakitan',t:'r'}}
  if(first){const g=document.querySelector(`.fg[data-k="${first.k}"]`),i=g&&g.querySelector('input:not([type=hidden]),select,.chips button');i&&i.focus();return'Periksa isian yang ditandai merah.'}}
 function collect(){const d={};CFG[cur].f.forEach(f=>{if(['a','q','r','w','f'].includes(f.t))return;let x=val(f.k);if(f.t==='n')x=x.replace(',','.');d[f.k]=x});
@@ -608,11 +606,11 @@ function open_(k){$('#plan').classList.add('hide');$('#sec').classList.remove('h
  const dr=LS_(dk());let v={},r=0;if(dr&&meaningful(dr.d)){v=dr.d;r=1;if(v.Tanggal<today(3))v.Tanggal=today()}
  build(v);$('#drb').classList.toggle('hide',!r);load();focusFirst();if(k==='PMR')pmrRefresh()}
 const pick=d=>{const k={Tanggal:d.Tanggal,Shift:d.Shift,'Nama Operator':d['Nama Operator']};
- if($('#kp').checked){CFG[cur].f.forEach(f=>{if(gOf(f.k)===1&&!['a','d','h','o','q'].includes(f.t)&&d[f.k]!==undefined)k[f.k]=d[f.k]});if(cur==='QUILTING')[1,2,3,4,5].forEach(i=>{if(d['Bahan '+i])k['Bahan '+i]=d['Bahan '+i]})}return k};
+ if($('#kp').checked){CFG[cur].f.forEach(f=>{if(gOf(f.k)===1&&!['a','d','h','o','q'].includes(f.t)&&d[f.k]!==undefined)k[f.k]=d[f.k]});if(cur==='QUILTING')[1,2,3,4,5,6,7,8,9,10].forEach(i=>{if(d['Bahan '+i])k['Bahan '+i]=d['Bahan '+i]})}return k};
 /* simpan */
 const setBusy=b=>{['#save','#sagain'].forEach(s=>$(s).disabled=b);$('#save').textContent=b?'Menyimpan…':'Simpan'};
 async function doSave(again){if(busy)return;const err=validateAll();if(err)return toast(err,false);const d=collect();
- if(cur==='QUILTING'&&!await ask('Kombinasi bahan:\n'+getBahan().join(' + ')+'\nQty '+d.Qty+' · '+getBahan().length+' layer\n\nSimpan?'))return;
+ if(cur==='QUILTING'&&getBahan().length&&!await ask('Kombinasi bahan:\n'+getBahan().join(' + ')+'\nQty '+d.Qty+' · '+getBahan().length+' layer\n\nSimpan?'))return;
  busy=1;setBusy(true);
  try{await send({action:editId?'update':'create',sheet:cur,id:editId,data:d},d,again)}catch(e){toast(e.message,false)}finally{busy=0;setBusy(false)}}
 async function send(req,d,again){
