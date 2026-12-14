@@ -491,21 +491,36 @@ function build(v){v={...keep,...v};$('#cancel').classList.toggle('hide',!editId)
  if(cur==='QUILTING'){const bh=[1,2,3,4,5,6,7,8,9,10].map(i=>v['Bahan '+i]).filter(Boolean);while(bh.length<1)bh.push('');slots=[];bh.forEach(b=>addSlot(b));
   $('#addb').onclick=()=>{addSlot('');calc()};$('#rmb').onclick=()=>{const s=document.querySelectorAll('#slots .row');if(s.length<=1)return toast('Minimal 1 slot bahan',false);s[s.length-1].remove();calc();upd();draftSave()}}
  calc();upd();if(cur==='RAKIT_MATTRESS')rkInit(v);if(cur==='PMR')pmrInit(v)}
-function addSlot(val){const i=document.querySelectorAll('#slots .row').length;if(i>=10)return toast('Maksimal 10 layer bahan',false);
- const cat=Object.keys(M.bahanQuilting).find(c=>M.bahanQuilting[c].includes(val))||'';
+function addSlot(val){
+ const i=document.querySelectorAll('#slots .row').length;
+ if(i>=5)return toast('Maksimal 5 bahan',false);
+ const bq=(M&&M.bahanQuilting&&typeof M.bahanQuilting==='object'&&!Array.isArray(M.bahanQuilting))?M.bahanQuilting:{};
+ const cats=Object.keys(bq).filter(k=>Array.isArray(bq[k]));
+ const cleanVal=String(val||'').trim();
+ const cat=cats.find(c=>bq[c].some(x=>String(x).trim()===cleanVal))||cats[0]||'';
+ const items=cat?(bq[cat]||[]):[];
  const d=document.createElement('div');d.className='row';d.style.marginTop='6px';
- d.innerHTML=`<select class="c">${opts(Object.keys(M.bahanQuilting),cat)}</select><select class="b">${opts(M.bahanQuilting[cat]||[],val)}</select>`;
- d.querySelector('.c').onchange=e=>{d.querySelector('.b').innerHTML=opts(M.bahanQuilting[e.target.value]||[],'');calc()};
- d.querySelector('.b').onchange=calc;$('#slots').append(d)}
+ d.innerHTML=`<select class="c">${opts(cats,cat)}</select><select class="b">${opts(items,cleanVal)}</select>`;
+ d.querySelector('.c').onchange=e=>{d.querySelector('.b').innerHTML=opts(bq[e.target.value]||[],'');calc();upd();draftSave()};
+ d.querySelector('.b').onchange=()=>{calc();upd();draftSave()};
+ $('#slots').append(d);
+}
 const val=k=>{const e=$('#'+fid(k));return e?e.value.trim():''};
 const set=(k,x)=>{const e=$('#'+fid(k));if(e)e.value=x};
-const getBahan=()=>[...document.querySelectorAll('#slots .b')].map(s=>s.value).filter(Boolean);
+const getBahan=()=>[...document.querySelectorAll('#slots .b')].map(s=>s.value.trim()).filter(Boolean);
 function calc(){ // pratinjau saja; server menghitung ulang
  if(cur==='TEKUK_LIST'){const p={'7':M.batas.PENGURANG_BH7,'5':M.batas.PENGURANG_BH5,'FULL PER':M.batas.PENGURANG_FULLPER}[val('Lebar Busa Hard')],a=N(val('Panjang')),l=N(val('Lebar'));
   set('Uk. List',p!==undefined&&a&&l?(a-p)+'x'+(l-p):'')}
- if(cur==='QUILTING'){const bh=getBahan(),n=bh.length;set('Qty Layer',n||'');set('Total Digunakan',n&&N(val('Qty'))&&N(val('Panjang'))?+(N(val('Qty'))*N(val('Panjang'))/100).toFixed(2):'');
-  $('#bcnt').textContent=`${n} layer dipilih (opsional, 1-10 layer)`+(n?': '+bh.join(' + '):'');$('#e_slots').textContent=''}}
-/* validasi langsung */
+ if(cur==='QUILTING'){
+  const bh=getBahan(),n=bh.length,q=N(val('Qty')),p=N(val('Panjang'));
+  set('Qty Layer',n||'');
+  const tot=(n>0&&!isNaN(q)&&q>0&&!isNaN(p)&&p>0)?+(q*p/100).toFixed(2):'';
+  set('Total Digunakan',tot);
+  $('#bcnt').textContent=`${n} bahan dipilih (min. 3, maks. 5)`+(n?': '+bh.join(' + '):'');
+  if(n>=3&&$('#e_slots'))$('#e_slots').textContent='';
+ }
+}
+  /* validasi langsung */
 function chk(f,x){if(['a','q','o','x','r','m','f'].includes(f.t))return'';if(f.t==='j'){if(x===''||x===undefined)return'';const n=Number(x);return Number.isInteger(n)&&n>=0?'':'Isi bilangan bulat 0 atau lebih, contoh 0'}if(!x)return f.opt?'':'Wajib diisi.';
  if(f.t==='n'){const n=N(x);if(isNaN(n)||n<0)return'Isi angka saja tanpa satuan, contoh 12.5'}
  if(f.t==='i'){const n=Number(x);if(!Number.isInteger(n)||n<=0)return'Isi bilangan bulat lebih dari 0, contoh 10'}
